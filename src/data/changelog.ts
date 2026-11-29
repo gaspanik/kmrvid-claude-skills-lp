@@ -21,6 +21,22 @@ export const RECENT_FROM = '2026-09-01'
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-11-28',
+    product: 'muse',
+    kind: 'new',
+    skills: ['setup-project', 'figma-workflow', 'figma-preview'],
+    ja: 'Figmaのフレームをコードにする3スキルを追加。setup-project（Webプロジェクトの作成）、figma-workflow（フレームのコード化）、figma-preview（環境作成からプレビューまで一括）（Muse版は36スキルに）。',
+    en: 'Added three Figma-to-code skills: setup-project (creates a web project), figma-workflow (implements a frame as code) and figma-preview (from setup to preview in one run) (the Muse edition is now 36 skills).',
+  },
+  {
+    date: '2026-11-28',
+    product: 'desktop',
+    kind: 'new',
+    skills: ['setup-project', 'figma-workflow', 'figma-preview'],
+    ja: 'Figmaのフレームをコードにする3スキルを追加。setup-project（Webプロジェクトの作成）、figma-workflow（フレームのコード化）、figma-preview（環境作成からプレビューまで一括）（CDC版は35スキルに）。',
+    en: 'Added three Figma-to-code skills: setup-project (creates a web project), figma-workflow (implements a frame as code) and figma-preview (from setup to preview in one run) (the CDC edition is now 35 skills).',
+  },
+  {
     date: '2026-11-25',
     product: 'claude',
     kind: 'new',

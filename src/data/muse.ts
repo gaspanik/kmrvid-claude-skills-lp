@@ -1,4 +1,4 @@
-import { Compass, Eye, FileText, Layers } from '@lucide/astro'
+import { Code, Compass, Eye, FileText, Layers } from '@lucide/astro'
 import { type Category, githubFree, opt, req } from './skills'
 
 /** figma-tidy-up の無料版（機能制限なし）の公開先 */
@@ -206,6 +206,32 @@ export const museCategories: Category[] = [
     ],
   },
   {
+    icon: Code,
+    product: 'muse',
+    name: 'コード化',
+    nameEn: 'Figma to code',
+    tagline: 'Figmaのフレームをコードにして、プレビューする',
+    taglineEn: 'Turn a Figma frame into code and preview it',
+    skills: [
+      {
+        name: 'figma-preview',
+        desc: 'プロジェクトがまだ無くても、Figmaのフレームを渡すだけで、環境作成・コード化・Spaceプレビュー（幅の切り替えつき）まで一括で実行する',
+        en: 'The on-ramp when there is no project yet: hand it a Figma frame and it prepares a preview project, implements the frame and publishes a Space preview with a width toggle.',
+        deps: [req('setup-project', 'figma-workflow')],
+      },
+      {
+        name: 'setup-project',
+        desc: '新しいWebプロジェクトの作業環境を用意する（Vanilla HTML / Astro / React、ビルド通過まで）',
+        en: 'Sets up a new web project (Vanilla HTML / Astro / React) through to a passing production build.',
+      },
+      {
+        name: 'figma-workflow',
+        desc: '既存プロジェクトの作法（AGENTS.md など）に沿って、Figmaのフレームをコード化する（実装 → レビュー → 最適化 → Tailwindレビュー）',
+        en: 'Implements a Figma frame as code inside an existing project, following its guidelines (AGENTS.md etc.): implementation, review, optimization and Tailwind review.',
+      },
+    ],
+  },
+  {
     icon: Compass,
     product: 'muse',
     name: '補助ガイドライン',
@@ -274,8 +300,8 @@ export const museSkillsCount = museSkills.length
 
 /** 実機（Muse + Figma コネクタ）での動作確認日 */
 export const MUSE_VERIFIED_ON = {
-  ja: '2026年11月19日',
-  en: 'November 19, 2026',
+  ja: '2026年11月28日',
+  en: 'November 28, 2026',
 }
 
 /** 使い方の紹介動画（2026-10-28 公開）と、YouTube の解説プレイリスト（Figma Skills 用。実行内容は共通、呼び出し方だけ Muse と異なる） */

@@ -8,8 +8,8 @@ Claude Code / Figma向けオリジナルスキル講座の販促用LP群（日�
 | KMRVID Skills - All-in-One Bundle | `/bundle` | https://kmrvid.com/products/kmrvid-skills-bundle | 35,200円（2026年11月28日改定） | 90個（Claude版55＋Figma版35） | 60本 | 約6時間5分 |
 | KMRVID Claude Skills | `/claude` | https://kmrvid.com/products/kmrvid-claude-skills | 25,300円（2026年11月28日改定） | 55個 | 40本 | 約4時間10分 |
 | KMRVID Figma Skills | `/figma` | https://kmrvid.com/products/kmrvid-figma-skills | 19,800円（2026年11月28日改定） | 35個 | 20本 | 約1時間55分 |
-| KMRVID Muse Skills | `/muse` | https://kmrvid.com/products/kmrvid-muse-skills | 15,400円（2026年11月28日改定） | 33個（`src/data/muse.ts`。Bundle等の総数には含めない） | 解説動画3本（講座内＋YouTube公開。`MUSE_VIDEOS`） | — |
-| KMRVID CDC Skills（Desktop版） | `/desktop` | https://kmrvid.com/products/kmrvid-cdc-skills | 15,400円（2026年11月28日改定） | 32個（`src/data/desktop.ts`。Muse版から space-guideline を除いて派生。総数には含めない。マスターは `kmrvid-cdc-skills-en`） | なし（導入動画2〜3本を追加予定。使い方はFigma版のYouTubeプレイリストへ誘導） | — |
+| KMRVID Muse Skills | `/muse` | https://kmrvid.com/products/kmrvid-muse-skills | 15,400円（2026年11月28日改定） | 36個（`src/data/muse.ts`。Bundle等の総数には含めない） | 解説動画3本（講座内＋YouTube公開。`MUSE_VIDEOS`） | — |
+| KMRVID CDC Skills（Desktop版） | `/desktop` | https://kmrvid.com/products/kmrvid-cdc-skills | 15,400円（2026年11月28日改定） | 35個（`src/data/desktop.ts`。Muse版から space-guideline を除いて派生。総数には含めない。マスターは `kmrvid-cdc-skills-en`） | なし（導入動画2〜3本を追加予定。使い方はFigma版のYouTubeプレイリストへ誘導） | — |
 
 - Muse Skills はMuse（Figmaコネクタ経由）用の単体商品。Claude版・Figma版・Bundleには特典として同梱され続けるため、既に購入済みの人には重複購入しないよう案内する。海外版は $97（Gumroad）。
 - お試し版「KMRVID Tryout Skills」（`/tryout`・英語版 `/en/tryout`、2026-11-26 発売）: 5,500円（税込）／$35。doc-brief-me・create-figma-page（Figma版は create-single-page）・hey-polish-me（Claude Code版は figma-polish-me）の3スキル×4エディション（全12ファイル）。アップデートなし。フル版へのアップグレード時は同額が割引（日本版は自動、Gumroadはダウンロードページの割引コード）。11/28の価格改定の対象外で、スキル総数・更新履歴には含めない。データは `src/data/tryout.ts`。導線はヘッダー・トップのカード・トップのフッターメニュー。

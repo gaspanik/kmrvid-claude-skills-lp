@@ -161,10 +161,21 @@ export const AGENSI_URL = 'https://www.agensi.io/creators/masaaki-komori'
 /** kmrvid.com のお問い合わせフォーム */
 export const CONTACT_URL = 'https://kmrvid.com/pages/contact'
 
-export const BUNDLE_LICENSE_PACK = {
-  url: 'https://kmrvid.com/products/kmrvid-all-in-one-bundle-5%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%91%E3%83%83%E3%82%AF',
-  noticeUrl: 'https://kmrvid.com/blogs/news/kmrvid-license-pack-20261120',
+/** チーム・法人向けライセンスの案内ページ（日本語版のみ） */
+export const TEAM_LICENSE_URL = 'https://kmrvid.com/pages/team-license'
+
+const licensePackUrl = (slug: string) =>
+  `https://kmrvid.com/products/${slug}-5%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%91%E3%83%83%E3%82%AF`
+
+/** 5ライセンスパックの商品ページ。金額は変わるため、LPには載せず商品ページに任せる */
+export const LICENSE_PACK_URLS = {
+  bundle: licensePackUrl('kmrvid-all-in-one-bundle'),
+  claude: licensePackUrl('kmrvid-claude-skills'),
+  figma: licensePackUrl('kmrvid-figma-skills'),
+  desktop: licensePackUrl('kmrvid-cdc-skills'),
 }
+
+export type LicensePackKey = keyof typeof LICENSE_PACK_URLS
 
 /** 価格改定・キャンペーン終了の翌日（新価格の開始日）の表示 */
 export const NEW_PRICE_FROM = '11/28（土）'

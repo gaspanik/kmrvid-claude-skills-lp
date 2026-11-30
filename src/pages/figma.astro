@@ -23,6 +23,7 @@ import PackageCard from "@/components/PackageCard.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import BundleSaving from "@/components/BundleSaving.astro";
 import Price from "@/components/Price.astro";
+import TeamLicense from "@/components/TeamLicense.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { figmaCategories, figmaSkills } from "@/data/skills";
@@ -544,6 +545,8 @@ const totalSkills = skills.length;
             </a>
           </div>
         </div>
+
+        <TeamLicense product="figma" />
 
         <p
           class="mt-6 max-w-xl text-ink-soft text-sm text-justify leading-relaxed"

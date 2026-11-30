@@ -14,6 +14,10 @@ export const tryout = {
   hrefEn: '/en/tryout/',
   url: 'https://kmrvid.com/products/kmrvid-tryout-skills',
   urlEn: 'https://gaspanik.gumroad.com/l/kmrvid-tryoutskills',
+  /** Gumroad のアフィリエイト申請フォーム（対象はお試し版のみ） */
+  affiliateUrl: 'https://gaspanik.gumroad.com/affiliates',
+  /** 報酬率（%）。Gumroad の設定と合わせる */
+  affiliateRate: 30,
   noticeUrl:
     'https://kmrvid.com/blogs/news/kmrvid-tryout-skills-release-20261126',
   /** 使い方の動画（日本語） */

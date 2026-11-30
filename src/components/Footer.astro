@@ -1,5 +1,6 @@
 ---
 import { type ProductKey, products } from '@/data/products';
+import { tryout } from '@/data/tryout';
 import { type Lang, langOf } from '@/i18n/ui';
 
 interface Props {
@@ -305,6 +306,16 @@ const PURCHASE_URL =
                 class="inline-flex items-center min-h-11 text-white/70 hover:text-white text-sm underline underline-offset-4"
               >
                 公式LINEで10%OFFクーポンを受け取る
+              </a>
+            )
+          }
+          {
+            en && (
+              <a
+                href={tryout.affiliateUrl}
+                class="inline-flex items-center min-h-11 text-white/70 hover:text-white text-sm underline underline-offset-4"
+              >
+                Become an affiliate — earn {tryout.affiliateRate}% on Tryout Skills
               </a>
             )
           }

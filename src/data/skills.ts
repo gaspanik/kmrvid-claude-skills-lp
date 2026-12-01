@@ -98,6 +98,11 @@ export const categories: Category[] = [
         en: 'Builds a build-ready BRIEF from the documents you already have (instructions, copy, PDFs, spreadsheets, images, Figma wireframes), asking only about gaps. Outputs a native Figma Spec, plus Markdown in the chat on request. Settled layout and fixed copy are respected downstream.',
       },
       {
+        name: 'figma-spec-sync',
+        desc: '渡されたMarkdownからネイティブのFigma Specを作る、または既存のSpecと元のドキュメントを、明示された方向（ドキュメント→Spec / Spec→ドキュメント）で同期する。方向は推測せず必ず確認し、書き込み後は全文を読み直して検証する',
+        en: 'Creates a native Figma Spec from supplied Markdown, or syncs an existing Spec with its source document in an explicitly chosen direction. The direction is never guessed, and the written content is read back and verified.',
+      },
+      {
         name: 'design-brief-me',
         desc: 'デザイン着手前の設定ヒアリング。結果のDESIGN_BRIEFを`brief-me`のBRIEFと一緒に貼り付けると、後続スキルの質問がすべて省略され完全無人実行が可能に',
         en: 'A design-settings interview (page type, type scale, base size). Paste its DESIGN_BRIEF with the BRIEF to skip every downstream question.',
@@ -241,6 +246,11 @@ export const categories: Category[] = [
         en: 'Drafts evidence-based descriptions for components whose description is empty and writes only the approved ones (existing descriptions are never overwritten).',
       },
       {
+        name: 'figma-dark-mode',
+        desc: 'ローカルのカラー変数コレクションに最初のDarkモードを追加し、Darkのレビュー用コピーを作る。先に意味の衝突を分けてLightの見た目を変えないようにし、役割別のルールで暫定のDark値を提案。承認してから書き込む',
+        en: 'Adds a first Dark mode to a local color variable collection and builds a dark review copy. Conflicting meanings are split first so Light stays identical, provisional Dark values are derived by role, and nothing is written before approval.',
+      },
+      {
         name: 'hey-optimize-me',
         desc: 'tidy-up / figma-layer-rename / figma-tokenize / figma-componentize / figma-enhance の中から実行したいタスクを複数選択で選び、選ばれたものだけを固定順で実行するピッカー',
         en: 'A picker for the five clean-up skills, run in a fixed order.',
@@ -299,6 +309,11 @@ export const categories: Category[] = [
         desc: 'Figma 純正のDevモード注釈（プリセットカテゴリ）を選択範囲に書き込み、コーディングエージェントへ構造だけでは伝わらない実装意図を渡す',
         en: 'Writes native Dev Mode annotations that carry implementation intent.',
       },
+      {
+        name: 'figma-diff-report',
+        desc: '変更の前後でFigmaのターゲットをキャプチャし、構造とスクリーンショットの証拠から何が変わったかを報告する読み取り専用スキル。デザインの良し悪しは判断しない。保存済みのベースライン比較・作業をはさむ前後撮影・ネイティブの変更比較に対応',
+        en: 'A read-only skill that captures a Figma target before and after a change and reports what changed from structural and visual evidence, without judging the design. Works with a saved baseline, wrapped work, or native Compare changes.',
+      },
     ],
   },
   {
@@ -325,6 +340,11 @@ export const categories: Category[] = [
         name: 'motion-composer',
         desc: '選択したフレームのモーションを、1ターン1問のウィザード形式で設計。Web実装の方針・プリセット・開始条件などを確認し、最終承認後に適用して、Web実装用の仕様をDev Mode注釈として書き込む',
         en: 'Designs motion for a selected frame one question at a time, applies it after final approval, and writes the web implementation spec as Dev Mode annotations.',
+      },
+      {
+        name: 'figma-export-assets',
+        desc: '選択範囲の画像フィルを探し（レイヤー名が汎用的なものも含む）、承認された書き出し設定（PNG / JPG / SVG / PDFと、倍率または幅）だけを付ける。同じ画像の繰り返しはまとめて提示し、合成の書き出しには注意を出し、既存の設定は黙って消さない',
+        en: 'Finds image fills in a selection, including generically named layers, and attaches only the approved export settings (PNG / JPG / SVG / PDF, with a scale or width). Repeated images are grouped, composite exports are flagged, and existing settings are never silently removed.',
       },
     ],
   },

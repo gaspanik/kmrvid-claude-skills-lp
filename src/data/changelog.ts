@@ -21,6 +21,19 @@ export const RECENT_FROM = '2026-09-01'
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-02',
+    product: 'figma',
+    kind: 'new',
+    skills: [
+      'figma-spec-sync',
+      'figma-export-assets',
+      'figma-dark-mode',
+      'figma-diff-report',
+    ],
+    ja: 'FigmaのSpecの追加・同期の専用スキル figma-spec-sync、画像の書き出し設定を付ける figma-export-assets、色変数にDarkモードを追加する figma-dark-mode、変更点のレポートを作る figma-diff-report を追加（Figma版は39スキルに）。',
+    en: 'Added figma-spec-sync (create a Figma Spec or sync it with its document), figma-export-assets (attach export settings to image fills), figma-dark-mode (add a Dark mode to color variables) and figma-diff-report (report what changed) (the Figma edition is now 39 skills).',
+  },
+  {
     date: '2026-11-28',
     product: 'muse',
     kind: 'new',

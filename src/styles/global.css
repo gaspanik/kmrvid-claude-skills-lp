@@ -60,6 +60,7 @@
   h6 {
     font-family: var(--heading-font-family);
     line-height: var(--line-height-none);
+    text-wrap: balance;
   }
 
   h1 {

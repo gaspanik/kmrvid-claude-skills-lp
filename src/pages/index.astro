@@ -1,9 +1,9 @@
 ---
-import { ArrowRight, ArrowUpRight, BookOpen, ExternalLink, GraduationCap } from "@lucide/astro";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, ExternalLink, GraduationCap } from "@lucide/astro";
 import { Image } from "astro:assets";
 import authorPhoto from "@/assets/images/IMG_8341_square.png";
 import deskKeyboardDark from "@/assets/images/desk-keyboard-dark.jpg";
-import laptopWork from "@/assets/images/laptop-work.jpg";
+import BundleSaving from "@/components/BundleSaving.astro";
 import ChangelogList from "@/components/ChangelogList.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
@@ -39,41 +39,39 @@ const socialLinks = [
 
 const productCards: {
   key: ProductKey;
-  title: string;
+  link: string;
   desc: string;
+  note?: string;
 }[] = [
   {
     key: "bundle",
-    title: "Claude版とFigma版をまとめて",
+    link: "Bundleの詳細を見る",
     desc: `Claude Code用${claudeSkillsCount}個とFigma Design Agent用${figmaSkillsCount}個の全${totalSkills}スキルに、解説動画${products.bundle.videos}本。Muse版も特典で付きます。`,
   },
   {
     key: "claude",
-    title: "Claude Code で動かす",
+    link: "Claude版の詳細を見る",
     desc: "セットアップ、モックアップ作成、Figma連携、Tailwind最適化、仕上げまでをカバーするスキル群。Muse版も特典で付きます。",
   },
   {
     key: "figma",
-    title: "Figma Design Agent で動かす",
+    link: "Figma版の詳細を見る",
     desc: "Figmaの中で、整理・変数化・コンポーネント化・監査までを行うカスタムスキル集。Muse版も特典で付きます。",
   },
   {
     key: "muse",
-    title: "Muse のチャットで動かす",
+    link: "Muse版の詳細を見る",
     desc: "Museのチャットでスキル名を伝えるだけ。Figmaコネクタ経由で、Figma AIクレジットを使わずに実行できます。時間指定のバックグラウンド実行にも対応します。",
+    note: "Claude版・Figma版・All-in-One Bundleをご購入済みの方は、特典に含まれるため購入不要です。",
   },
   {
     key: "desktop",
-    title: "Claude Desktop のチャットで動かす",
+    link: "Desktop版の詳細を見る",
     desc: "Claude Desktopのチャットにプラグインとして登録。Muse版とほぼ同じスキルを、リファレンスファイルつきで使えます。時間指定のバックグラウンド実行にも対応します。",
   },
 ];
 
 const aboutPoints = [
-  {
-    title: "スキルとは",
-    desc: "「この作業はこの手順で」とAIに覚えさせておく指示書です。毎回プロンプトを書き直さなくても、名前を呼ぶだけで同じ品質の作業を再現できます。",
-  },
   {
     title: "実務から生まれたスキル",
     desc: "Web制作の現場で繰り返してきた作業を、そのままスキルの形にしました。レイヤー整理、変数化、モックアップ作成、コードのレビューなどが対象です。",
@@ -86,7 +84,7 @@ const aboutPoints = [
 
 const recent = changelogSorted
   .filter((entry) => entry.ja !== undefined)
-  .slice(0, 5);
+  .slice(0, 3);
 ---
 
 <Layout
@@ -98,7 +96,7 @@ const recent = changelogSorted
 
   <main id="top">
     <!-- ============ HERO ============ -->
-    <section aria-labelledby="hero-heading" class="relative pt-14 md:pt-20 pb-0 overflow-hidden">
+    <section aria-labelledby="hero-heading" class="relative pt-14 md:pt-20 overflow-hidden">
       <div class="items-center gap-10 grid grid-cols-1 md:grid-cols-[1.5fr_1fr] mx-auto px-6 max-w-5xl">
         <div>
           <p class="mb-4 text-ink-soft text-sm uppercase tracking-widest">
@@ -112,7 +110,17 @@ const recent = changelogSorted
         <span class="text-accent">"スキル"</span>を渡した方が速い
       </h1>
       <p class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-relaxed">
-        Web制作の実務から生まれたオリジナルスキルを、お使いの環境に合わせてお選びいただけます。まずは環境にあった商品をご覧ください。
+        こもりまさあきがWeb制作の実務から作ったスキル集です。作業手順をAIに覚えさせておけば、名前を呼ぶだけで再現できます。
+      </p>
+      <a
+        href="#products"
+        class="inline-flex items-center gap-2 bg-accent hover:brightness-110 shadow-xs mt-8 px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
+      >
+        環境にあった商品を選ぶ
+        <ArrowDown size={16} stroke-width={2} />
+      </a>
+      <p class="mt-3 text-ink-soft text-sm">
+        4環境・5商品。All-in-One Bundleは{totalSkills}スキル収録
       </p>
         </div>
         <div class="border border-border rounded-3xl overflow-hidden">
@@ -124,23 +132,6 @@ const recent = changelogSorted
             loading="eager"
             class="w-full h-full max-md:max-h-80 object-cover"
           />
-        </div>
-      </div>
-
-      <div class="bg-ink mt-14 md:mt-20 text-canvas">
-        <div class="gap-8 grid grid-cols-1 sm:grid-cols-3 mx-auto px-6 py-12 md:py-16 max-w-5xl text-left">
-          <div>
-            <p class="flex items-baseline gap-2 font-heading text-6xl md:text-7xl">4<span class="font-body text-white/50 text-lg">環境</span></p>
-            <p class="mt-2 text-white/60 text-sm">Claude Code・Figma・Muse・Claude Desktop</p>
-          </div>
-          <div>
-            <p class="flex items-baseline gap-2 font-heading text-6xl md:text-7xl">5<span class="font-body text-white/50 text-lg">商品</span></p>
-            <p class="mt-2 text-white/60 text-sm">環境ごとの単体版と、ClaudeとFigmaのBundle</p>
-          </div>
-          <div>
-            <p class="flex items-baseline gap-2 font-heading text-6xl md:text-7xl">{totalSkills}<span class="font-body text-white/50 text-lg">個</span></p>
-            <p class="mt-2 text-white/60 text-sm">Bundleに収録のスキル数</p>
-          </div>
         </div>
       </div>
     </section>
@@ -165,16 +156,23 @@ const recent = changelogSorted
                   card.key === "bundle" && "md:col-span-2",
                 ]}
               >
-                <p class="text-ink-soft text-sm uppercase tracking-wide">
+                <h3 class="text-xl text-left leading-snug">
                   {product.env}
-                </p>
-                <h3 class="mt-1 text-xl text-left leading-snug">
-                  {product.name}
                 </h3>
-                <p class="mt-1 text-accent-dark text-sm">{card.title}</p>
+                <p class="mt-1 text-accent-dark text-sm">{product.name}</p>
                 <p class="flex-1 mt-3 text-ink-soft text-base text-justify leading-snug">
                   {card.desc}
                 </p>
+                {card.note && (
+                  <p class="bg-surface-alt mt-3 p-3 rounded-lg text-ink text-sm leading-relaxed">
+                    {card.note}
+                  </p>
+                )}
+                {card.key === "bundle" && (
+                  <p class="mt-3 font-medium text-accent-dark text-base">
+                    Claude版とFigma版を通常価格で個別に購入するより<BundleSaving />円お得
+                  </p>
+                )}
                 <p class="mt-4 text-ink-soft text-sm">
                   {product.skills}スキル ・{" "}
                   <span class="font-heading text-ink text-xl">
@@ -200,7 +198,7 @@ const recent = changelogSorted
                   href={product.href}
                   class="inline-flex items-center gap-1.5 mt-4 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
                 >
-                  詳細を見る
+                  {card.link}
                   <ArrowRight size={14} stroke-width={2} />
                 </a>
               </li>
@@ -235,7 +233,7 @@ const recent = changelogSorted
         id="team-license"
         class="flex sm:flex-row flex-col sm:items-center gap-3 sm:gap-6 bg-surface-alt mt-8 p-5 sm:px-6 border border-border rounded-2xl"
       >
-        <span class="flex-none font-medium text-accent text-sm uppercase tracking-widest">
+        <span class="flex-none font-medium text-accent-dark text-sm uppercase tracking-widest">
           Team license
         </span>
         <p class="flex-1 text-ink text-base leading-snug">
@@ -257,43 +255,24 @@ const recent = changelogSorted
       </div>
     </section>
 
-    <section aria-label="コンセプト" class="relative py-20 md:py-28 overflow-hidden text-canvas">
-      <Image
-        src={laptopWork}
-        alt=""
-        width={1920}
-        height={1080}
-        class="absolute inset-0 w-full h-full object-cover"
-      />
-      <div class="absolute inset-0 bg-ink/80"></div>
-      <div class="z-10 relative mx-auto px-6 max-w-5xl">
-        <p class="max-w-4xl font-heading text-2xl md:text-3xl text-left leading-snug">
-          実務の現場から生まれたスキルを、<br class="max-sm:hidden" />環境ごとに最適化して。
-        </p>
-        <p class="mt-4 max-w-3xl text-white/70 text-base text-balance text-left leading-relaxed">
-          同じ作業を、Claude Code・Figma・Muse・Claude Desktopのどこでも同じ品質で。<br class="max-sm:hidden" />Muse版とClaude Desktop版は、時間指定のバックグラウンド実行も可能です。
-        </p>
-      </div>
-    </section>
-
     <!-- ============ ABOUT THE SKILLS ============ -->
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      class="py-20 md:py-28"
+      class="pb-20 md:pb-28"
     >
       <div class="mx-auto px-6 max-w-5xl">
         <h2 id="skills-heading" class="max-w-xl text-ink text-left">
           各スキルについて
         </h2>
         <div
-          class="*:flex *:flex-col gap-6 grid grid-cols-1 md:grid-cols-3 mt-10 *:bg-canvas *:p-6 *:border *:border-border *:rounded-2xl"
+          class="*:flex *:flex-col gap-6 grid grid-cols-1 md:grid-cols-2 mt-10 *:bg-canvas *:p-6 *:border *:border-border *:rounded-2xl"
         >
           {
             aboutPoints.map((point) => (
               <div>
                 <h3 class="text-lg text-left leading-snug">{point.title}</h3>
-                <p class="mt-2 text-ink-soft text-base text-justify leading-snug">
+                <p class="mt-2 text-ink-soft text-base leading-snug">
                   {point.desc}
                 </p>
               </div>
@@ -340,19 +319,46 @@ const recent = changelogSorted
     >
       <div class="mx-auto px-6 max-w-5xl">
         <div class="max-w-2xl">
-          <p
-            class="flex items-center gap-2 mb-4 text-ink-soft text-sm uppercase tracking-widest"
-          >
-            <GraduationCap size={18} stroke-width={2} />
-            講師紹介
-          </p>
-          <h2 id="author-heading" class="text-ink text-left">こもりまさあき</h2>
+          <div class="flex items-center gap-5 md:gap-8">
+            <div
+              class="border border-border rounded-full w-24 md:w-36 aspect-square overflow-hidden shrink-0"
+            >
+              <Image
+                src={authorPhoto}
+                alt="著者 こもりまさあきのプロフィール写真"
+                width={400}
+                height={400}
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <p
+                class="flex items-center gap-2 mb-4 text-ink-soft text-sm uppercase tracking-widest"
+              >
+                <GraduationCap size={18} stroke-width={2} />
+                講師紹介
+              </p>
+              <h2 id="author-heading" class="max-sm:text-2xl text-ink text-left whitespace-nowrap">こもりまさあき</h2>
+            </div>
+          </div>
           <p class="mt-4 text-ink-soft text-base text-justify leading-relaxed">
             1990年代前半、都内のDTP系デザイン会社でアルバイトを始め、大学卒業後にそのまま正社員として入出力・デザイン・ネットワーク関連の業務に従事。2001年に独立し、以降フリーランスとして活動を続けている。
           </p>
           <p class="mt-4 text-ink-soft text-base text-justify leading-relaxed">
             案件ごとに担う役割が異なるため、単一の職域的な肩書きは持たない。Web制作関連書籍の執筆を多数手がける一方、近年はフロントエンド周りの制作業務に関わりながら、Figmaの企業研修講師やデザインシステム構築、Shopifyの運用サポート、コンサルティングなど幅広く活動中。本講座のスキル群も、こうした実務の中から生まれたものをそのまま形にしている。
           </p>
+
+          <blockquote class="relative mt-8 pl-8">
+            <span
+              class="top-0 left-0 absolute font-heading text-accent text-4xl leading-none select-none"
+              aria-hidden="true"
+            >
+              "
+            </span>
+            <p class="font-heading text-xl md:text-2xl text-left text-balance leading-snug">
+              プロンプトを書く技術ではなく、AIと働くための「仕組み」を作る技術を届けたい。
+            </p>
+          </blockquote>
 
           <a
             href="https://gaspanik.com"
@@ -392,34 +398,6 @@ const recent = changelogSorted
             }
           </ul>
         </div>
-
-        <!-- bottom weight: photo + pull-quote -->
-        <div
-          class="items-start md:items-center gap-8 grid grid-cols-1 md:grid-cols-[auto_1fr] mt-14 max-w-3xl"
-        >
-          <div
-            class="border border-border rounded-full w-36 md:w-44 aspect-square overflow-hidden shrink-0"
-          >
-            <Image
-              src={authorPhoto}
-              alt="著者 こもりまさあきのプロフィール写真"
-              width={400}
-              height={400}
-              class="w-full h-full object-cover"
-            />
-          </div>
-          <blockquote class="relative pl-8">
-            <span
-              class="top-0 left-0 absolute font-heading text-accent text-4xl leading-none select-none"
-              aria-hidden="true"
-            >
-              "
-            </span>
-            <p class="font-heading text-xl md:text-2xl text-left leading-snug">
-              プロンプトを書く技術ではなく、AIと働くための「仕組み」を作る技術を届けたい。
-            </p>
-          </blockquote>
-        </div>
       </div>
     </section>
 
@@ -438,6 +416,15 @@ const recent = changelogSorted
         すべての更新履歴を見る
         <ArrowRight size={14} stroke-width={2} />
       </a>
+      <div class="mt-12 pt-10 border-border border-t text-center">
+        <a
+          href="#products"
+          class="inline-flex items-center gap-2 bg-accent hover:brightness-110 shadow-xs px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
+        >
+          環境にあった商品を選ぶ
+          <ArrowUp size={16} stroke-width={2} />
+        </a>
+      </div>
     </section>
   </main>
 

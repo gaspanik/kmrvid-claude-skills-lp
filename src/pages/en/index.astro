@@ -1,8 +1,8 @@
 ---
-import { ArrowRight } from "@lucide/astro";
+import { ArrowDown, ArrowRight, ArrowUp } from "@lucide/astro";
 import { Image } from "astro:assets";
 import deskKeyboardDark from "@/assets/images/desk-keyboard-dark.jpg";
-import laptopWork from "@/assets/images/laptop-work.jpg";
+import BundleSaving from "@/components/BundleSaving.astro";
 import ChangelogList from "@/components/ChangelogList.astro";
 import CreatorBio from "@/components/CreatorBio.astro";
 import Footer from "@/components/Footer.astro";
@@ -20,39 +20,41 @@ import {
 } from "@/data/skills";
 import { formatUsd, type ProductKey, products } from "@/data/products";
 
-const productCards: { key: ProductKey; title: string; desc: string }[] = [
+const productCards: {
+  key: ProductKey;
+  link: string;
+  desc: string;
+  note?: string;
+}[] = [
   {
     key: "bundle",
-    title: "Claude and Figma together",
+    link: "See the Bundle",
     desc: `All ${totalSkills} skills: ${claudeSkillsCount} for Claude Code and ${figmaSkillsCount} for Figma’s Design Agent. The Muse edition comes as a bonus.`,
   },
   {
     key: "claude",
-    title: "Runs in Claude Code",
+    link: "See the Claude edition",
     desc: "Skills that cover setup, mockups, Figma handoff, Tailwind cleanup and final polish. The Muse edition comes as a bonus.",
   },
   {
     key: "figma",
-    title: "Runs in Figma’s Design Agent",
+    link: "See the Figma edition",
     desc: "Custom skills that tidy, tokenize, componentize and audit a file from inside Figma. The Muse edition comes as a bonus.",
   },
   {
     key: "muse",
-    title: "Runs in the Muse chat",
+    link: "See the Muse edition",
     desc: "Just name the skill in the Muse chat. It works through the Figma connector, so no Figma AI credits are used. It can also run on a schedule in the background.",
+    note: "Already own Claude Skills, Figma Skills or the Bundle? The Muse skills are included, so there is no need to buy them again.",
   },
   {
     key: "desktop",
-    title: "Runs in the Claude Desktop chat",
+    link: "See the Desktop edition",
     desc: "Registered as a plugin in the Claude Desktop chat. Nearly the same skills as the Muse edition, with reference files included. It can also run on a schedule in the background.",
   },
 ];
 
 const aboutPoints = [
-  {
-    title: "What a skill is",
-    desc: "A skill is a written procedure the AI remembers: “do this task this way”. Name it once and you get the same quality of work without rewriting the prompt.",
-  },
   {
     title: "Born from real work",
     desc: "Each skill packages a task I kept repeating in client work: tidying layers, creating variables, building mockups, reviewing code.",
@@ -63,7 +65,7 @@ const aboutPoints = [
   },
 ];
 
-const recent = changelogSorted.slice(0, 5);
+const recent = changelogSorted.slice(0, 3);
 ---
 
 <Layout
@@ -74,7 +76,7 @@ const recent = changelogSorted.slice(0, 5);
   <Header />
 
   <main id="top">
-    <section aria-labelledby="hero-heading" class="relative pt-14 md:pt-20 pb-0 overflow-hidden">
+    <section aria-labelledby="hero-heading" class="relative pt-14 md:pt-20 overflow-hidden">
       <div class="items-center gap-10 grid grid-cols-1 md:grid-cols-[1.5fr_1fr] mx-auto px-6 max-w-5xl">
         <div>
           <p class="mb-4 text-ink-soft text-sm uppercase tracking-widest">
@@ -84,8 +86,18 @@ const recent = changelogSorted.slice(0, 5);
         Handing an AI a <span class="text-accent">skill</span> beats
         re-explaining the task every time
       </h1>
-      <p class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-relaxed">
-        Original skills born from real web production work, in editions for each environment. Start with the one that matches the tool you use.
+      <p class="mt-6 max-w-2xl text-ink-soft text-base leading-relaxed">
+        Skills by Masaaki Komori, built from real web production work. Write a procedure down for the AI once, then call it by name to run the same work again.
+      </p>
+      <a
+        href="#products"
+        class="inline-flex items-center gap-2 bg-accent hover:brightness-110 shadow-xs mt-8 px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
+      >
+        Pick by environment
+        <ArrowDown size={16} stroke-width={2} />
+      </a>
+      <p class="mt-3 text-ink-soft text-sm">
+        4 environments, 5 products. The Bundle holds {totalSkills} skills.
       </p>
         </div>
         <div class="border border-border rounded-3xl overflow-hidden">
@@ -97,23 +109,6 @@ const recent = changelogSorted.slice(0, 5);
             loading="eager"
             class="w-full h-full max-md:max-h-80 object-cover"
           />
-        </div>
-      </div>
-
-      <div class="bg-ink mt-14 md:mt-20 text-canvas">
-        <div class="gap-8 grid grid-cols-1 sm:grid-cols-3 mx-auto px-6 py-12 md:py-16 max-w-5xl text-left">
-          <div>
-            <p class="font-heading text-6xl md:text-7xl">4</p>
-            <p class="mt-2 text-white/60 text-sm">Environments: Claude Code, Figma, Muse, Claude Desktop</p>
-          </div>
-          <div>
-            <p class="font-heading text-6xl md:text-7xl">5</p>
-            <p class="mt-2 text-white/60 text-sm">Products: single editions, plus the Claude + Figma Bundle</p>
-          </div>
-          <div>
-            <p class="font-heading text-6xl md:text-7xl">{totalSkills}</p>
-            <p class="mt-2 text-white/60 text-sm">Skills in the Bundle</p>
-          </div>
         </div>
       </div>
     </section>
@@ -137,16 +132,23 @@ const recent = changelogSorted.slice(0, 5);
                   card.key === "bundle" && "md:col-span-2",
                 ]}
               >
-                <p class="text-ink-soft text-sm uppercase tracking-wide">
+                <h3 class="text-xl text-left leading-snug">
                   {product.env}
-                </p>
-                <h3 class="mt-1 text-xl text-left leading-snug">
-                  {product.en.name}
                 </h3>
-                <p class="mt-1 text-accent-dark text-sm">{card.title}</p>
+                <p class="mt-1 text-accent-dark text-sm">{product.en.name}</p>
                 <p class="flex-1 mt-3 text-ink-soft text-base text-justify leading-snug">
                   {card.desc}
                 </p>
+                {card.note && (
+                  <p class="bg-surface-alt mt-3 p-3 rounded-lg text-ink text-sm leading-relaxed">
+                    {card.note}
+                  </p>
+                )}
+                {card.key === "bundle" && (
+                  <p class="mt-3 font-medium text-accent-dark text-base">
+                    Save <BundleSaving lang="en" /> compared with buying Claude and Figma separately
+                  </p>
+                )}
                 <p class="mt-4 text-ink-soft text-sm">
                   {product.skills} skills ·{" "}
                   <span class="font-heading text-ink text-xl">
@@ -158,7 +160,7 @@ const recent = changelogSorted.slice(0, 5);
                   href={product.en.href}
                   class="inline-flex items-center gap-1.5 mt-4 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
                 >
-                  See details
+                  {card.link}
                   <ArrowRight size={14} stroke-width={2} />
                 </a>
               </li>
@@ -189,42 +191,23 @@ const recent = changelogSorted.slice(0, 5);
       </div>
     </section>
 
-    <section aria-label="Concept" class="relative py-20 md:py-28 overflow-hidden text-canvas">
-      <Image
-        src={laptopWork}
-        alt=""
-        width={1920}
-        height={1080}
-        class="absolute inset-0 w-full h-full object-cover"
-      />
-      <div class="absolute inset-0 bg-ink/80"></div>
-      <div class="z-10 relative mx-auto px-6 max-w-5xl">
-        <p class="max-w-4xl font-heading text-2xl md:text-3xl text-left leading-snug">
-          Skills born in real production work,<br class="max-sm:hidden" /> tuned for each environment.
-        </p>
-        <p class="mt-4 max-w-3xl text-white/70 text-base text-balance text-left leading-relaxed">
-          The same task, with the same quality, in Claude Code, Figma, Muse or Claude Desktop. The Muse and Claude Desktop editions can also run on a schedule in the background.
-        </p>
-      </div>
-    </section>
-
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      class="py-20 md:py-28"
+      class="pb-20 md:pb-28"
     >
       <div class="mx-auto px-6 max-w-5xl">
         <h2 id="skills-heading" class="max-w-xl text-ink text-left">
           About the skills
         </h2>
         <div
-          class="*:flex *:flex-col gap-6 grid grid-cols-1 md:grid-cols-3 mt-10 *:bg-canvas *:p-6 *:border *:border-border *:rounded-2xl"
+          class="*:flex *:flex-col gap-6 grid grid-cols-1 md:grid-cols-2 mt-10 *:bg-canvas *:p-6 *:border *:border-border *:rounded-2xl"
         >
           {
             aboutPoints.map((point) => (
               <div>
                 <h3 class="text-lg text-left leading-snug">{point.title}</h3>
-                <p class="mt-2 text-ink-soft text-base text-justify leading-snug">
+                <p class="mt-2 text-ink-soft text-base leading-snug">
                   {point.desc}
                 </p>
               </div>
@@ -279,6 +262,15 @@ const recent = changelogSorted.slice(0, 5);
         See the full changelog
         <ArrowRight size={14} stroke-width={2} />
       </a>
+      <div class="mt-12 pt-10 border-border border-t text-center">
+        <a
+          href="#products"
+          class="inline-flex items-center gap-2 bg-accent hover:brightness-110 shadow-xs px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
+        >
+          Pick by environment
+          <ArrowUp size={16} stroke-width={2} />
+        </a>
+      </div>
     </section>
   </main>
 

@@ -12,6 +12,7 @@ import {
 import { Image } from "astro:assets";
 import codeScreen from "@/assets/images/code-screen.jpg";
 import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CreatorBio from "@/components/CreatorBio.astro";
 import FaqItem from "@/components/FaqItem.astro";
@@ -288,12 +289,14 @@ const flows = [
           which other skills it needs. See the
           <a
             href="/en/skills/#counterparts"
-            class="text-accent underline underline-offset-4"
+            class="text-accent-dark underline underline-offset-4"
           >
             comparison table
           </a>
           for how these relate to the Figma Design Agent edition.
         </p>
+
+        <CategoryNav categories={claudeCategories} lang="en" />
 
         <div class="mt-12">
           {

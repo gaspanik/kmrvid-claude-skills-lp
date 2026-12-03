@@ -21,6 +21,7 @@ import codeScreen from "@/assets/images/code-screen.jpg";
 import Callout from "@/components/Callout.astro";
 import CountdownTimer from "@/components/CountdownTimer.astro";
 import Price from "@/components/Price.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import FeatureCard from "@/components/FeatureCard.astro";
 import Footer from "@/components/Footer.astro";
@@ -312,7 +313,7 @@ const combos = [
       class="mx-auto px-6 py-20 md:py-28 max-w-5xl"
     >
       <h2 id="why-heading" class="max-w-xl text-ink text-left">
-        Muse版は何が新しいのか
+        <span class="inline-block">Muse版は</span><span class="inline-block">何が新しいのか</span>
       </h2>
       <p
         class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"
@@ -393,6 +394,8 @@ const combos = [
             museSkillsCount
           }個のスキルです。本パッケージはFigma連携スキルに絞った構成です。
         </p>
+
+        <CategoryNav categories={museCategories} />
 
         <div class="mt-12">
           {
@@ -551,7 +554,7 @@ const combos = [
         他の商品との関係
       </p>
       <h2 id="editions-heading" class="max-w-xl text-ink text-left">
-        Museだけで十分か、他の環境でも使うか
+        <span class="inline-block">Museだけで十分か、</span><span class="inline-block">他の環境でも使うか</span>
       </h2>
       <p
         class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"

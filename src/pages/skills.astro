@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Tag } from "@lucide/astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CounterpartTable from "@/components/CounterpartTable.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -45,7 +46,7 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
       <h1 class="max-w-2xl text-ink max-sm:text-2xl text-left">
         {totalSkills}スキル。<br
           class="sm:hidden"
-        />実務のワークフローをまるごと自動化する
+        /><span class="inline-block">実務のワークフローを</span><span class="inline-block">まるごと自動化する</span>
       </h1>
       <p
         class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed"
@@ -55,22 +56,8 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
       <p
         class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed"
       >
-        All-in-One Bundleの収録数は{bundleSkillsCount}スキルです。このページでは、特典のMuse版{museSkillsCount}スキル（<a href="/muse/#skills" class="text-accent underline underline-offset-4">Muse版のページ</a>に掲載）を除く{totalSkills}スキルを紹介します。内訳は、Claude Code向けの
-        <a href="/claude" class="text-accent underline underline-offset-4">
-          KMRVID Claude Skills
-        </a>
-        （{claudeSkillsCount}スキル）と、Figma Design Agent向けの
-        <a href="/figma" class="text-accent underline underline-offset-4">
-          KMRVID Figma Skills
-        </a>
-        （{figmaSkillsCount}スキル）です。それぞれ単体パッケージとしても購入できます。
-      </p>
-      <p
-        class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed"
-      >
-        2026年7月31日、公開中の Claude Code 用スキルの中から Figma Design Agent
-        でも動作するスキルを移植。Figma
-        に最適化された専用スキルを追加しました（{figmaSkillsCount}スキル／2026年9月20日現在）。Figma内での作業効率を大幅に向上させるカスタムスキルです。
+        Bundle収録の{bundleSkillsCount}スキルのうち、
+        <a href="/claude" class="text-accent underline underline-offset-4">Claude版</a>{claudeSkillsCount}と<a href="/figma" class="text-accent underline underline-offset-4">Figma版</a>{figmaSkillsCount}を掲載しています。特典のMuse版{museSkillsCount}は<a href="/muse/#skills" class="text-accent underline underline-offset-4">Muse版のページ</a>へ。それぞれ単体パッケージとしても購入できます。
       </p>
     </section>
 
@@ -140,6 +127,8 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
         <ArrowRight size={14} stroke-width={2} />
       </a>
 
+      <CategoryNav categories={claudeCategories} />
+
       <div class="mt-10">
         {
           claudeCategories.map((category) => (
@@ -178,6 +167,8 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
           KMRVID Figma Skills の詳細を見る
           <ArrowRight size={14} stroke-width={2} />
         </a>
+
+        <CategoryNav categories={figmaCategories} />
 
         <div class="mt-10">
           {

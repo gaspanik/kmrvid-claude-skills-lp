@@ -20,6 +20,7 @@ import CountdownTimer from "@/components/CountdownTimer.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import PackageCard from "@/components/PackageCard.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import BundleSaving from "@/components/BundleSaving.astro";
 import Price from "@/components/Price.astro";
@@ -272,7 +273,7 @@ const totalSkills = skills.length;
       class="mx-auto px-6 py-20 md:py-28 max-w-5xl"
     >
       <h2 id="diff-heading" class="max-w-xl text-ink text-left">
-        Claude版と何が違うのか
+        <span class="inline-block">Claude版と</span><span class="inline-block">何が違うのか</span>
       </h2>
       <p
         class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"
@@ -326,6 +327,8 @@ const totalSkills = skills.length;
             totalSkills
           }個のカスタムスキルです。
         </p>
+
+        <CategoryNav categories={figmaCategories} />
 
         <div class="mt-12">
           {
@@ -570,7 +573,7 @@ const totalSkills = skills.length;
         Figma専用スキルだけでは物足りない方へ
       </p>
       <h2 id="cross-sell-heading" class="max-w-xl text-ink text-left">
-        Claude Code版も、あわせて使いたい方へ
+        <span class="inline-block">Claude Code版も、</span><span class="inline-block">あわせて</span><span class="inline-block">使いたい方へ</span>
       </h2>
       <p
         class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"

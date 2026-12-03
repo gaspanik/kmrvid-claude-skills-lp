@@ -13,6 +13,7 @@ import {
 } from "@lucide/astro";
 import codeScreen from "@/assets/images/code-screen.jpg";
 import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CountdownTimer from "@/components/CountdownTimer.astro";
 import FaqItem from "@/components/FaqItem.astro";
@@ -246,12 +247,14 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
           Figma版の同名・対応スキルとの違いは
           <a
             href="/skills/#counterparts"
-            class="text-accent underline underline-offset-4"
+            class="text-accent-dark underline underline-offset-4"
           >
             対応表
           </a>
           で確認できます。
         </p>
+
+        <CategoryNav categories={claudeCategories} />
 
         <div class="mt-12">
           {

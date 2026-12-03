@@ -17,7 +17,7 @@ export interface ChangelogEntry {
 }
 
 /** この日付以降を「最近の更新」として開いて表示し、それ以前は折りたたむ */
-export const RECENT_FROM = '2026-09-01'
+export const RECENT_FROM = '2026-11-01'
 
 export const changelog: ChangelogEntry[] = [
   {

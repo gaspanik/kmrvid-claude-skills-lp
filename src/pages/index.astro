@@ -102,7 +102,7 @@ const recent = changelogSorted
           <p class="mb-4 text-ink-soft text-sm uppercase tracking-widest">
         KMRVID Skills
       </p>
-      <h1 id="hero-heading" class="max-w-3xl text-ink max-sm:text-2xl text-balance text-left">
+      <h1 id="hero-heading" class="max-w-3xl text-ink max-sm:text-2xl text-left text-balance">
         AIには、
         <br class="sm:hidden" />
         毎回"指示"するより
@@ -114,7 +114,7 @@ const recent = changelogSorted
       </p>
       <a
         href="#products"
-        class="inline-flex items-center gap-2 bg-accent hover:brightness-110 shadow-xs mt-8 px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
+        class="inline-flex items-center gap-2 bg-accent shadow-xs hover:brightness-110 mt-8 px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
       >
         環境にあった商品を選ぶ
         <ArrowDown size={16} stroke-width={2} />
@@ -159,7 +159,7 @@ const recent = changelogSorted
                 <h3 class="text-xl text-left leading-snug">
                   {product.env}
                 </h3>
-                <p class="mt-1 text-accent-dark text-sm">{product.name}</p>
+                <p class="mt-1 text-sm text-accent-dark">{product.name}</p>
                 <p class="flex-1 mt-3 text-ink-soft text-base text-justify leading-snug">
                   {card.desc}
                 </p>
@@ -169,7 +169,7 @@ const recent = changelogSorted
                   </p>
                 )}
                 {card.key === "bundle" && (
-                  <p class="mt-3 font-medium text-accent-dark text-base">
+                  <p class="mt-3 font-medium text-base text-accent-dark">
                     Claude版とFigma版を通常価格で個別に購入するより<BundleSaving />円お得
                   </p>
                 )}
@@ -181,7 +181,7 @@ const recent = changelogSorted
                   <span class="ml-1">税込・買い切り</span>
                   {product.campaign && (
                     <span class="campaign-ended:hidden flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-                      <span class="bg-accent-soft px-2.5 py-0.5 rounded-full font-medium text-accent-dark whitespace-nowrap">
+                      <span class="px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap bg-accent-soft text-accent-dark">
                         {product.campaign.kind === "launch"
                           ? `発売記念価格 ${product.campaign.endsAtShort}まで`
                           : `${NEW_PRICE_FROM}から${formatYen(product.price)}円に改定`}
@@ -209,9 +209,9 @@ const recent = changelogSorted
 
       <div
         id="tryout"
-        class="flex sm:flex-row flex-col sm:items-center gap-3 sm:gap-6 bg-accent-soft mt-8 p-5 sm:px-6 rounded-2xl"
+        class="flex sm:flex-row flex-col sm:items-center gap-3 sm:gap-6 mt-8 p-5 sm:px-6 rounded-2xl bg-accent-soft"
       >
-        <span class="flex-none font-medium text-accent-dark text-sm uppercase tracking-widest">
+        <span class="flex-none font-medium text-sm uppercase tracking-widest text-accent-dark">
           Tryout
         </span>
         <p class="flex-1 text-ink text-base leading-snug">
@@ -233,11 +233,11 @@ const recent = changelogSorted
         id="team-license"
         class="flex sm:flex-row flex-col sm:items-center gap-3 sm:gap-6 bg-surface-alt mt-8 p-5 sm:px-6 border border-border rounded-2xl"
       >
-        <span class="flex-none font-medium text-accent-dark text-sm uppercase tracking-widest">
+        <span class="flex-none font-medium text-sm uppercase tracking-widest text-accent-dark">
           Team license
         </span>
         <p class="flex-1 text-ink text-base leading-snug">
-          チーム・法人向けの「5ライセンスパック」の販売を始めました
+          チーム・法人向けの「5ライセンスパック」の販売を始めました。
           <span class="block mt-1 text-ink-soft text-sm">
             5名分をまとめてご利用いただけます。対象は All-in-One Bundle、Claude版、Figma版、Claude Desktop版です。
           </span>
@@ -266,7 +266,7 @@ const recent = changelogSorted
           各スキルについて
         </h2>
         <div
-          class="*:flex *:flex-col gap-6 grid grid-cols-1 md:grid-cols-2 mt-10 *:bg-canvas *:p-6 *:border *:border-border *:rounded-2xl"
+          class="*:flex *:flex-col gap-6 grid grid-cols-1 md:grid-cols-2 *:bg-canvas mt-10 *:p-6 *:border *:border-border *:rounded-2xl"
         >
           {
             aboutPoints.map((point) => (
@@ -338,7 +338,7 @@ const recent = changelogSorted
                 <GraduationCap size={18} stroke-width={2} />
                 講師紹介
               </p>
-              <h2 id="author-heading" class="max-sm:text-2xl text-ink text-left whitespace-nowrap">こもりまさあき</h2>
+              <h2 id="author-heading" class="text-ink max-sm:text-2xl text-left whitespace-nowrap">こもりまさあき</h2>
             </div>
           </div>
           <p class="mt-4 text-ink-soft text-base text-justify leading-relaxed">
@@ -419,7 +419,7 @@ const recent = changelogSorted
       <div class="mt-12 pt-10 border-border border-t text-center">
         <a
           href="#products"
-          class="inline-flex items-center gap-2 bg-accent hover:brightness-110 shadow-xs px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
+          class="inline-flex items-center gap-2 bg-accent shadow-xs hover:brightness-110 px-6 py-3 rounded-full min-h-11 font-medium text-white transition"
         >
           環境にあった商品を選ぶ
           <ArrowUp size={16} stroke-width={2} />

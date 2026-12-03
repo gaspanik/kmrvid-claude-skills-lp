@@ -6,6 +6,7 @@ import Callout from "@/components/Callout.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CounterpartTable from "@/components/CounterpartTable.astro";
 import Layout from "@/layouts/Layout.astro";
+import { bundleSkillsCount, museSkillsCount } from "@/data/muse";
 import {
   claudeCategories,
   claudeSkills,
@@ -42,7 +43,7 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
         収録スキル一覧
       </p>
       <h1 class="max-w-2xl text-ink max-sm:text-2xl text-left">
-        全{totalSkills}スキル。<br
+        {totalSkills}スキル。<br
           class="sm:hidden"
         />実務のワークフローをまるごと自動化する
       </h1>
@@ -54,7 +55,7 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
       <p
         class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed"
       >
-        全{totalSkills}スキルの内訳は、Claude Code向けの
+        All-in-One Bundleの収録数は{bundleSkillsCount}スキルです。このページでは、特典のMuse版{museSkillsCount}スキル（<a href="/muse/#skills" class="text-accent underline underline-offset-4">Muse版のページ</a>に掲載）を除く{totalSkills}スキルを紹介します。内訳は、Claude Code向けの
         <a href="/claude" class="text-accent underline underline-offset-4">
           KMRVID Claude Skills
         </a>
@@ -256,7 +257,7 @@ const LINE_URL = "https://lin.ee/EOgmkKQ";
       >
         <Tag size={28} stroke-width={1.75} class="text-accent" />
         <h2 class="text-canvas">
-          全{totalSkills}スキルを、<br class="sm:hidden" /><Price product="bundle" />円で
+          全{bundleSkillsCount}スキルを、<br class="sm:hidden" /><Price product="bundle" />円で
         </h2>
         <p
           class="max-w-md text-white/70 text-base sm:text-center text-justify leading-relaxed"

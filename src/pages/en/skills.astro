@@ -7,6 +7,7 @@ import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 import Price from "@/components/Price.astro";
 import Layout from "@/layouts/Layout.astro";
+import { bundleSkillsCount, museSkillsCount } from "@/data/muse";
 import {
   claudeCategories,
   claudeSkills,
@@ -22,7 +23,7 @@ const bundle = products.bundle.en;
 ---
 
 <Layout
-  title={`All ${totalSkills} skills — KMRVID Skills Bundle`}
+  title={`${totalSkills} Claude Code and Figma skills — KMRVID Skills Bundle`}
   description={`Every skill in KMRVID Skills Bundle: ${claudeSkillsCount} for Claude Code and ${figmaSkillsCount} for Figma’s Design Agent, with dependencies and a comparison of the two editions.`}
   translated
 >
@@ -47,6 +48,8 @@ const bundle = products.bundle.en;
       <p
         class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed"
       >
+        The Bundle holds {bundleSkillsCount} skills. This page lists {totalSkills} of them; the
+        {museSkillsCount} bonus Muse skills are on the <a href="/en/muse/#skills" class="text-accent underline underline-offset-4">Muse page</a>.
         {claudeSkillsCount} skills for Claude Code and {figmaSkillsCount}
         custom skills for Figma’s Design Agent. Each card shows what the skill
         does and which other skills it needs. Install the skills a skill
@@ -222,7 +225,7 @@ const bundle = products.bundle.en;
       >
         <Tag size={28} stroke-width={1.75} class="text-accent" />
         <h2 class="text-canvas">
-          All {totalSkills} skills for <Price product="bundle" lang="en" />
+          All {bundleSkillsCount} skills for <Price product="bundle" lang="en" />
         </h2>
         <a
           href={bundle.url}

@@ -1,5 +1,5 @@
 import { Code, Compass, Eye, FileText, Layers } from '@lucide/astro'
-import { type Category, githubFree, opt, req } from './skills'
+import { type Category, githubFree, opt, req, totalSkills } from './skills'
 
 /** figma-tidy-up の無料版（機能制限なし）の公開先 */
 export const MUSE_TIDY_UP_FREE_URL =
@@ -327,3 +327,6 @@ export const MUSE_VIDEOS = [
     en: 'Running several skills in a row: generating 5 pages in parallel',
   },
 ]
+
+/** All-in-One Bundle の収録数（Claude版 + Figma版 + 特典のMuse版） */
+export const bundleSkillsCount = totalSkills + museSkillsCount

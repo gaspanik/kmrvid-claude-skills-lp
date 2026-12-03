@@ -12,7 +12,7 @@ import Layout from "@/layouts/Layout.astro";
 import { changelogSorted } from "@/data/changelog";
 import { tryout } from "@/data/tryout";
 import { desktopSkillsCount } from "@/data/desktop";
-import { museSkillsCount } from "@/data/muse";
+import { bundleSkillsCount, museSkillsCount } from "@/data/muse";
 import {
   claudeSkillsCount,
   figmaSkillsCount,
@@ -46,7 +46,7 @@ const productCards: {
   {
     key: "bundle",
     link: "Bundleの詳細を見る",
-    desc: `Claude Code用${claudeSkillsCount}個とFigma Design Agent用${figmaSkillsCount}個の全${totalSkills}スキルに、解説動画${products.bundle.videos}本。Muse版も特典で付きます。`,
+    desc: `Claude版${claudeSkillsCount}個＋Figma版${figmaSkillsCount}個＋特典のMuse版${museSkillsCount}個、全${bundleSkillsCount}スキルに解説動画${products.bundle.videos}本。`,
   },
   {
     key: "claude",
@@ -89,7 +89,7 @@ const recent = changelogSorted
 
 <Layout
   title="KMRVID Skills — Claude Code・Figma・Muse・Claude Desktop向けオリジナルスキル講座"
-  description={`Web制作の実務から生まれたオリジナルスキルを、Claude Code・Figma Design Agent・Muse・Claude Desktopの環境別に提供。全${totalSkills + museSkillsCount + desktopSkillsCount}スキル、買い切りの講座です。`}
+  description={`Web制作の実務から生まれたオリジナルスキルを、Claude Code・Figma Design Agent・Muse・Claude Desktopの環境別に提供。買い切りの講座です。`}
   translated
 >
   <Header />
@@ -120,7 +120,7 @@ const recent = changelogSorted
         <ArrowDown size={16} stroke-width={2} />
       </a>
       <p class="mt-3 text-ink-soft text-sm">
-        4環境・5商品。All-in-One Bundleは{totalSkills}スキル収録
+        4環境・5商品。All-in-One Bundleは{bundleSkillsCount}スキル収録
       </p>
         </div>
         <div class="border border-border rounded-3xl overflow-hidden">

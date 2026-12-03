@@ -1,6 +1,6 @@
 import { desktopSkillsCount } from './desktop'
-import { museSkillsCount } from './muse'
-import { claudeSkillsCount, figmaSkillsCount, totalSkills } from './skills'
+import { bundleSkillsCount, museSkillsCount } from './muse'
+import { claudeSkillsCount, figmaSkillsCount } from './skills'
 
 export type ProductKey = 'bundle' | 'claude' | 'figma' | 'muse' | 'desktop'
 
@@ -64,7 +64,7 @@ export const products: Record<ProductKey, Product> = {
     href: '/bundle/',
     url: 'https://kmrvid.com/products/kmrvid-skills-bundle',
     price: 35200,
-    skills: totalSkills,
+    skills: bundleSkillsCount,
     videos: 60,
     hours: 6,
     minutes: 5,

@@ -12,7 +12,7 @@ import Layout from "@/layouts/Layout.astro";
 import { tryout } from "@/data/tryout";
 import { changelogSorted } from "@/data/changelog";
 import { desktopSkillsCount } from "@/data/desktop";
-import { museSkillsCount } from "@/data/muse";
+import { bundleSkillsCount, museSkillsCount } from "@/data/muse";
 import {
   claudeSkillsCount,
   figmaSkillsCount,
@@ -29,7 +29,7 @@ const productCards: {
   {
     key: "bundle",
     link: "See the Bundle",
-    desc: `All ${totalSkills} skills: ${claudeSkillsCount} for Claude Code and ${figmaSkillsCount} for Figma’s Design Agent. The Muse edition comes as a bonus.`,
+    desc: `All ${bundleSkillsCount} skills: ${claudeSkillsCount} for Claude Code, ${figmaSkillsCount} for Figma’s Design Agent and ${museSkillsCount} for Muse as a bonus.`,
   },
   {
     key: "claude",
@@ -70,7 +70,7 @@ const recent = changelogSorted.slice(0, 3);
 
 <Layout
   title="KMRVID Skills — Original skills for Claude Code, Figma, Muse and Claude Desktop"
-  description={`${totalSkills + museSkillsCount + desktopSkillsCount} skills born from real web production work, in editions for Claude Code, Figma’s Design Agent, Muse and Claude Desktop.`}
+  description={`Skills born from real web production work, in editions for Claude Code, Figma’s Design Agent, Muse and Claude Desktop.`}
   translated
 >
   <Header />
@@ -97,7 +97,7 @@ const recent = changelogSorted.slice(0, 3);
         <ArrowDown size={16} stroke-width={2} />
       </a>
       <p class="mt-3 text-ink-soft text-sm">
-        4 environments, 5 products. The Bundle holds {totalSkills} skills.
+        4 environments, 5 products. The Bundle holds {bundleSkillsCount} skills.
       </p>
         </div>
         <div class="border border-border rounded-3xl overflow-hidden">

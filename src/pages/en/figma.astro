@@ -12,6 +12,7 @@ import {
   Tag,
 } from "@lucide/astro";
 import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CreatorBio from "@/components/CreatorBio.astro";
 import FaqItem from "@/components/FaqItem.astro";
@@ -264,6 +265,8 @@ const flows = [
           All {figmaSkillsCount} skills were verified on Figma’s actual runtime
           as of October 2026.
         </p>
+
+        <CategoryNav categories={figmaCategories} lang="en" />
 
         <div class="mt-12">
           {

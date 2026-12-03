@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowRight, Tag } from "@lucide/astro";
 import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CounterpartTable from "@/components/CounterpartTable.astro";
 import Footer from "@/components/Footer.astro";
@@ -124,6 +125,8 @@ const bundle = products.bundle.en;
         <ArrowRight size={14} stroke-width={2} />
       </a>
 
+      <CategoryNav categories={claudeCategories} lang="en" />
+
       <div class="mt-10">
         {
           claudeCategories.map((category) => (
@@ -164,6 +167,8 @@ const bundle = products.bundle.en;
           About KMRVID Figma Skills
           <ArrowRight size={14} stroke-width={2} />
         </a>
+
+        <CategoryNav categories={figmaCategories} lang="en" />
 
         <div class="mt-10">
           {

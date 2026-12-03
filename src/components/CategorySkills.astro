@@ -1,7 +1,7 @@
 ---
 import Callout from '@/components/Callout.astro'
 import SkillCard from '@/components/SkillCard.astro'
-import type { Category } from '@/data/skills'
+import { categoryId, type Category } from '@/data/skills'
 import { type Lang, ui } from '@/i18n/ui'
 
 interface Props {
@@ -19,7 +19,7 @@ const Heading = level
 const en = lang === 'en'
 ---
 
-<section class="mt-12 first:mt-0">
+<section id={categoryId(category)} class="scroll-mt-24 mt-12 first:mt-0">
   <div class="flex items-center gap-3">
     <category.icon size={22} stroke-width={1.75} class="text-accent" />
     <Heading class="text-ink text-left">

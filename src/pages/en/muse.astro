@@ -16,6 +16,7 @@ import {
   Tag,
 } from "@lucide/astro";
 import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
 import CategorySkills from "@/components/CategorySkills.astro";
 import CreatorBio from "@/components/CreatorBio.astro";
 import FaqItem from "@/components/FaqItem.astro";
@@ -295,6 +296,8 @@ const flows = [
           All {museSkillsCount} skills were confirmed working on the actual Muse
           + Figma connector runtime as of {MUSE_VERIFIED_ON.en}.
         </p>
+
+        <CategoryNav categories={museCategories} lang="en" />
 
         <div class="mt-12">
           {

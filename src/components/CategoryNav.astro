@@ -1,0 +1,30 @@
+---
+import { categoryId, type Category } from '@/data/skills'
+import type { Lang } from '@/i18n/ui'
+
+interface Props {
+  categories: Category[]
+  lang?: Lang
+}
+
+const { categories, lang = 'ja' } = Astro.props
+const en = lang === 'en'
+---
+
+<nav aria-label={en ? 'Jump to a category' : 'カテゴリへ移動'} class="mt-8">
+  <ul class="flex flex-wrap gap-2">
+    {
+      categories.map((category) => (
+        <li>
+          <a
+            href={`#${categoryId(category)}`}
+            class="inline-flex items-center gap-1.5 bg-canvas px-4 border border-border hover:border-accent rounded-full min-h-11 text-ink hover:text-accent text-sm transition"
+          >
+            {en ? category.nameEn : category.name}
+            <span class="text-ink-soft">{category.skills.length}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

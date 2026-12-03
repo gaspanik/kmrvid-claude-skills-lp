@@ -77,6 +77,10 @@ export interface Category {
   skills: SkillItem[]
 }
 
+/** カテゴリ見出しのアンカーID（スキルカードの `product-name` と重ならない接頭辞） */
+export const categoryId = (category: Category) =>
+  `cat-${category.product}-${category.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+
 export const categories: Category[] = [
   // ============ Figma版（Figma Design Agent 専用） ============
   {

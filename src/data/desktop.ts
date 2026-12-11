@@ -15,6 +15,10 @@ const DESKTOP_OVERRIDES: Record<string, Partial<SkillItem>> = {
     desc: 'プロジェクトがまだ無くても、Figmaのフレームを渡すだけで、環境作成・コード化・チャット内プレビュー（幅の切り替えつき）まで一括で実行する',
     en: 'The on-ramp when there is no project yet: hand it a Figma frame and it sets up a project, implements the frame and shows a preview in the chat with a width toggle.',
   },
+  'figma-motion-composer': {
+    desc: 'フレームのモーションを1問ずつ設計して適用し、Web実装の仕様をDev Modeの注釈に記録。希望があればコードに実装してチャット内プレビューで動きを確認する（FigmaアカウントでMotion APIが有効なことが必要）',
+    en: 'Designs motion for a frame one question at a time, applies it and records web implementation specs as Dev Mode annotations; can implement it in code and check it in a preview in the chat (requires Motion APIs on your Figma account).',
+  },
   'setup-project': {
     desc: 'チャットの作業環境にWebプロジェクトを作成する（Vanilla HTML / Astro / React）。ビルド確認後、プレビュー表示かZIPダウンロードを選べる',
     en: 'Creates a web project in the chat’s sandbox (Vanilla HTML / Astro / React); after a passing build, offers a preview or a ZIP download.',

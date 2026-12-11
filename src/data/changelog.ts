@@ -21,6 +21,30 @@ export const RECENT_FROM = '2026-11-01'
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-11',
+    product: 'claude',
+    kind: 'new',
+    skills: ['figma-motion-composer'],
+    ja: 'Figmaフレームのモーションを対話で設計して適用し、Web実装の仕様を注釈に記録する figma-motion-composer を追加（Claude版は56スキルに）。',
+    en: 'Added figma-motion-composer, which designs and applies motion to a Figma frame through questions and records web implementation specs as annotations (the Claude Code edition is now 56 skills).',
+  },
+  {
+    date: '2026-12-11',
+    product: 'muse',
+    kind: 'new',
+    skills: ['figma-motion-composer'],
+    ja: 'フレームのモーションを対話で設計して適用する figma-motion-composer を追加。コードに実装してSpaceプレビューで確認することも可能（Muse版は37スキルに）。',
+    en: 'Added figma-motion-composer, which designs and applies motion to a frame through questions, and can implement it in code and check it in a Space preview (the Muse edition is now 37 skills).',
+  },
+  {
+    date: '2026-12-11',
+    product: 'desktop',
+    kind: 'new',
+    skills: ['figma-motion-composer'],
+    ja: 'フレームのモーションを対話で設計して適用する figma-motion-composer を追加。コードに実装してチャット内プレビューで確認することも可能（CDC版は36スキルに）。',
+    en: 'Added figma-motion-composer, which designs and applies motion to a frame through questions, and can implement it in code and check it in a preview in the chat (the CDC edition is now 36 skills).',
+  },
+  {
     date: '2026-12-02',
     product: 'figma',
     kind: 'new',

@@ -140,6 +140,12 @@ export const museCategories: Category[] = [
         en: 'Compares screenshots and structure before and after a skill run or edit, and writes a Markdown report of what changed (read-only).',
       },
       {
+        name: 'figma-motion-composer',
+        desc: 'フレームのモーションを1問ずつ設計して適用し、Web実装の仕様をDev Modeの注釈に記録。希望があればコードに実装してSpaceプレビューで動きを確認する（FigmaアカウントでMotion APIが有効なことが必要）',
+        en: 'Designs motion for a frame one question at a time, applies it and records web implementation specs as Dev Mode annotations; can implement it in code and check it in a Space preview (requires Motion APIs on your Figma account).',
+        deps: [opt('figma-workflow', 'figma-preview')],
+      },
+      {
         name: 'figma-i18n-translator',
         desc: 'フレームを複製し、テキストを指定した言語に翻訳した多言語版を作る（原本は無変更）',
         en: 'Duplicates a frame and translates its texts into the language you specify (the original is left untouched).',

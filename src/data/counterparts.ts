@@ -85,4 +85,10 @@ export const counterparts: Counterpart[] = [
     en: 'The Claude edition takes a frame URL. The Figma edition takes a screen you name or one you select on the canvas.',
   },
   { claude: 'figma-optimize', figma: 'hey-optimize-me' },
+  {
+    claude: 'figma-motion-composer',
+    figma: 'motion-composer',
+    ja: 'Claude版はフレームのURLを渡して実行し、希望すればコードにも実装します。Figma版は選択したフレームが対象で、注釈を書き込むところまでです。',
+    en: 'The Claude edition takes a frame URL and can also implement the motion in code. The Figma edition works on the selected frame and stops at the annotations.',
+  },
 ]

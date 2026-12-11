@@ -67,6 +67,6 @@ export const desktopSkillsCount = desktopSkills.length
 
 /** 実機（Claude Desktop チャット）での動作確認日 */
 export const DESKTOP_VERIFIED_ON = {
-  ja: '2026年11月28日',
-  en: 'November 28, 2026',
+  ja: '2026年12月11日',
+  en: 'December 11, 2026',
 }

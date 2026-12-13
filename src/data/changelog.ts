@@ -21,6 +21,30 @@ export const RECENT_FROM = '2026-11-01'
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-12',
+    product: 'claude',
+    kind: 'new',
+    skills: ['figma-prototype-composer'],
+    ja: '既存の画面の遷移先とトランジションを提案し、承認した分だけプロトタイプを配線する figma-prototype-composer を追加（Claude版は57スキルに）。',
+    en: 'Added figma-prototype-composer, which proposes destinations and transitions for existing screens and wires only the approved ones as a prototype (the Claude Code edition is now 57 skills).',
+  },
+  {
+    date: '2026-12-12',
+    product: 'muse',
+    kind: 'new',
+    skills: ['figma-prototype-composer'],
+    ja: '既存の画面の遷移先とトランジションを提案し、承認した分だけプロトタイプを配線する figma-prototype-composer を追加（Muse版は38スキルに）。',
+    en: 'Added figma-prototype-composer, which proposes destinations and transitions for existing screens and wires only the approved ones as a prototype (the Muse edition is now 38 skills).',
+  },
+  {
+    date: '2026-12-12',
+    product: 'desktop',
+    kind: 'new',
+    skills: ['figma-prototype-composer'],
+    ja: '既存の画面の遷移先とトランジションを提案し、承認した分だけプロトタイプを配線する figma-prototype-composer を追加（CDC版は37スキルに）。',
+    en: 'Added figma-prototype-composer, which proposes destinations and transitions for existing screens and wires only the approved ones as a prototype (the CDC edition is now 37 skills).',
+  },
+  {
     date: '2026-12-11',
     product: 'claude',
     kind: 'new',

@@ -146,6 +146,11 @@ export const museCategories: Category[] = [
         deps: [opt('figma-workflow', 'figma-preview')],
       },
       {
+        name: 'figma-prototype-composer',
+        desc: '既存の画面をつないでクリックできるプロトタイプにする。ボタンやリンクごとに遷移先とトランジションを提案し、承認した分だけを書き込む（画面は作らない）。アプリなら、ページの複製に固定ヘッダー・タブバー付きのプレビューも作れる',
+        en: 'Wires existing screens into a clickable prototype: proposes a destination and transition for each button and link and writes only what you approve (it creates no screens). For apps, it can also build a preview copy of the page with a fixed header and tab bar.',
+      },
+      {
         name: 'figma-i18n-translator',
         desc: 'フレームを複製し、テキストを指定した言語に翻訳した多言語版を作る（原本は無変更）',
         en: 'Duplicates a frame and translates its texts into the language you specify (the original is left untouched).',

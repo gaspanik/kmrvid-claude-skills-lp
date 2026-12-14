@@ -35,6 +35,8 @@ const editions = [
   { name: "Figma Skills", env: "Figma Design Agent" },
   { name: "Muse Skills", env: "Muse" },
   { name: "CDC Skills", env: "Claude Desktop" },
+  { name: "ChatGPT Work", env: "ChatGPT (Work tab only)" },
+  { name: "Codex", env: "Codex" },
 ];
 
 const upgrades = [
@@ -66,15 +68,18 @@ const notes = [
   "The included known-pitfalls.md, which guards against runtime drawing bugs, is an excerpt and differs from the full version.",
   "The design guideline skills (cognitive-ui-design / japanese-web-guideline) are in the full editions only.",
   "If you already own a full edition, the skills in this pack overlap with it.",
-  "You need an account for each environment. The Figma skills need a connected Figma connector (Figma MCP server) and edit access to the target file. Claude and Figma usage fees are not included.",
+  "You need an account for each environment. The Figma skills need a connected Figma connector (Figma MCP server; the official Figma plugin in ChatGPT and Codex) and edit access to the target file. Usage fees for Claude, ChatGPT, Codex, Figma and other services are not included.",
+  "The ChatGPT Work edition runs in the Work tab only. It does not work in the regular chat mode.",
+  "In the ChatGPT Work edition, network access must be enabled to upload images to Figma.",
+  "There is currently no full edition for ChatGPT Work or Codex. Upgrades go to the editions listed below.",
   "Skills that write to Figma modify the target file. Duplicate it first, or make sure you can restore it from version history.",
   "Operation is not guaranteed, and individual fixes or one-to-one support are not offered. Redistribution or resale of the skills distributed only in this pack is prohibited (see the included LICENSE).",
 ];
 ---
 
 <Layout
-  title="KMRVID Tryout Skills — Try 3 skills in 4 environments"
-  description={`Try KMRVID Skills with ${tryout.skills} skills (Read, Create, Polish) in ${tryout.editions} editions for Claude Code, Figma, Muse and Claude Desktop, for ${PRICE}. The price is credited when you upgrade.`}
+  title="KMRVID Tryout Skills — Try 3 skills in 6 environments"
+  description={`Try KMRVID Skills with ${tryout.skills} skills (Read, Create, Polish) in ${tryout.editions} editions for Claude Code, Figma, Muse, Claude Desktop, ChatGPT Work and Codex, for ${PRICE}. The price is credited when you upgrade.`}
   translated
 >
   <Header tryout />
@@ -92,7 +97,7 @@ const notes = [
         <span class="text-accent">where you already work</span>
       </h1>
       <p class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-relaxed">
-        {tryout.skills} Figma-focused skills (Read, Create, Polish) in all {tryout.editions} editions: Claude Code, Figma Design Agent, Muse and Claude Desktop. Turn source documents into a brief, generate the screen and get improvement proposals.
+        {tryout.skills} Figma-focused skills (Read, Create, Polish) in all {tryout.editions} editions: Claude Code, Figma Design Agent, Muse, Claude Desktop, ChatGPT Work and Codex. Turn source documents into a brief, generate the screen and get improvement proposals.
       </p>
       <p class="flex items-baseline gap-2 mt-8 text-ink">
         <span class="font-heading text-5xl">{PRICE}</span>
@@ -143,7 +148,7 @@ const notes = [
       <p class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed">
         If tokens or plan limits get tight in one environment, pick up where you left off in another. Running the skills from another agent through the Figma MCP uses no Figma AI credits.
       </p>
-      <ul class="gap-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-10">
+      <ul class="gap-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-10">
         {
           editions.map((edition) => (
             <li class="p-5 border border-border rounded-2xl">
@@ -155,6 +160,9 @@ const notes = [
       </ul>
       <p class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-snug">
         All skills are written in English to keep token use down, and you are free to modify them, including translating them. The included README.md explains installation for each environment.
+      </p>
+      <p class="bg-accent-soft mt-6 p-4 rounded-2xl max-w-2xl text-accent-dark text-base leading-snug">
+        Use the ChatGPT Work edition in the Work tab; it does not work in the regular chat mode. To upload images to Figma, enable network access.
       </p>
     </section>
 

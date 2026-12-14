@@ -9,7 +9,7 @@ export const tryout = {
   price: 5500,
   priceUsd: 35,
   skills: 3,
-  editions: 4,
+  editions: 6,
   href: '/tryout/',
   hrefEn: '/en/tryout/',
   url: 'https://kmrvid.com/products/kmrvid-tryout-skills',

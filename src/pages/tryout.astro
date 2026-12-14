@@ -35,8 +35,8 @@ const editions = [
   { name: "Figma Skills版", env: "Figmaエージェント" },
   { name: "Muse Skills版", env: "Muse" },
   { name: "CDC Skills版", env: "Claude Desktop（Claudeアプリ含む）" },
-  { name: "ChatGPT Work版", env: "ChatGPT（Workタブ専用）" },
-  { name: "Codex版", env: "Codex" },
+  { name: "ChatGPT版", env: "ChatGPT Work・Codex GUI" },
+  { name: "Codex版", env: "Codex CLI・IDE拡張" },
 ];
 
 const upgrades = [
@@ -68,10 +68,10 @@ const notes = [
   "実行時の描画の不具合を防ぐ known-pitfalls.md は抜粋版で、フル版とは異なります。",
   "デザインガイドラインのスキル（cognitive-ui-design／japanese-web-guideline）は、フル版のみの収録です。",
   "フル版をすでにお持ちの方は、収録スキルが重複します。ログイン後、マイコース内をご確認ください。",
-  "各環境のアカウントが必要です。Figma連携には、Figmaコネクタ（Figma MCPサーバ。ChatGPT Work版・Codex版は公式Figmaプラグイン）の接続と、対象ファイルの編集権限が必要です。Claude・ChatGPT・Codex・Figmaなどの利用料金は含まれません。",
-  "ChatGPT Work版はWorkタブ専用です。通常のチャットモードでは動作しません。",
-  "ChatGPT Work版でFigmaへ画像をアップロードするには、ネットワークアクセスの有効化が必要です。",
-  "ChatGPT Work版・Codex版に対応するフル版は、現時点ではありません。アップグレード先は下記の各版です。",
+  "各環境のアカウントが必要です。Figma連携には、Figmaコネクタ（Figma MCPサーバ。ChatGPT Work・Codex GUIでは公式Figmaプラグイン）の接続と、対象ファイルの編集権限が必要です。Claude・ChatGPT・Codex・Figmaなどの利用料金は含まれません。",
+  "ChatGPT版は、ChatGPT WorkとCodex GUIで使えます。通常のチャットモードでは動作しません。",
+  "ChatGPT版・Codex版でFigmaへ画像をアップロードするには、ネットワークアクセスの有効化が必要です。",
+  "ChatGPT版・Codex版に対応するフル版は、現時点ではありません。アップグレード先は下記の各版です。",
   "書き込み系のスキルは、対象のFigmaファイルを変更します。実行前に複製するか、バージョン履歴で戻せる状態にしてください。",
   "動作を保証するものではなく、個別のスキル修正・動作サポートは行っていません。本商品内だけで配布しているスキルの無断転載・販売は禁止です（同梱のLICENSEをご確認ください）。",
 ];
@@ -79,7 +79,7 @@ const notes = [
 
 <Layout
   title="KMRVID Tryout Skills（お試し版）— 3スキルを6つの環境で試す"
-  description={`KMRVIDのスキルを「読む・作る・磨く」の${tryout.skills}スキルで試せるお試し版。Claude Code・Figma・Muse・Claude Desktop・ChatGPT Work・Codexの${tryout.editions}エディションを収録して、${PRICE}円（税込）。フル版へのアップグレード時は同額が差し引かれます。`}
+  description={`KMRVIDのスキルを「読む・作る・磨く」の${tryout.skills}スキルで試せるお試し版。Claude Code・Figma・Muse・Claude Desktop・ChatGPT・Codexの${tryout.editions}エディションを収録して、${PRICE}円（税込）。フル版へのアップグレード時は同額が差し引かれます。`}
   translated
 >
   <Header tryout />
@@ -97,7 +97,7 @@ const notes = [
         <span class="text-accent">いつもの環境</span>で試す
       </h1>
       <p class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-relaxed">
-        Figmaの編集操作に特化した「読む・作る・磨く」の{tryout.skills}スキルを、Claude Code・Figmaエージェント・Muse・Claude Desktop・ChatGPT Work・Codexの{tryout.editions}エディション分すべて収録しました。指示書からのブリーフ作成、画面の生成、デザインの改善提案まで、実務でも使えるセットです。
+        Figmaの編集操作に特化した「読む・作る・磨く」の{tryout.skills}スキルを、Claude Code・Figmaエージェント・Muse・Claude Desktop・ChatGPT・Codexの{tryout.editions}エディション分すべて収録しました。指示書からのブリーフ作成、画面の生成、デザインの改善提案まで、実務でも使えるセットです。
       </p>
       <p class="flex items-baseline gap-2 mt-8 text-ink">
         <span class="font-heading text-5xl">{PRICE}</span>
@@ -172,7 +172,7 @@ const notes = [
         README.md に記載しています。
       </p>
       <p class="mt-6 p-4 rounded-2xl max-w-2xl text-base leading-snug bg-accent-soft text-accent-dark">
-        ChatGPT Work版は、Workタブでご利用ください（通常のチャットモードでは動作しません）。Figmaへ画像をアップロードする場合は、ネットワークアクセスを有効にしてください。
+        ChatGPT版は、ChatGPT WorkまたはCodex GUIでご利用ください（通常のチャットモードでは動作しません）。ChatGPT版・Codex版でFigmaへ画像をアップロードする場合は、ネットワークアクセスを有効にしてください。
       </p>
     </section>
 

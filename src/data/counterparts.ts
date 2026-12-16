@@ -86,6 +86,12 @@ export const counterparts: Counterpart[] = [
   },
   { claude: 'figma-optimize', figma: 'hey-optimize-me' },
   {
+    claude: 'figma-prototype-composer',
+    figma: 'prototype-composer',
+    ja: 'Claude版はフレームやセクションのURLを渡して実行します。Figma版はキャンバス上で選択した画面が対象で、URLを指定することもできます。',
+    en: 'The Claude edition takes frame or section URLs. The Figma edition works on the screens you select on the canvas, and also accepts URLs.',
+  },
+  {
     claude: 'figma-motion-composer',
     figma: 'motion-composer',
     ja: 'Claude版はフレームのURLを渡して実行し、希望すればコードにも実装します。Figma版は選択したフレームが対象で、注釈を書き込むところまでです。',

@@ -346,6 +346,12 @@ export const categories: Category[] = [
         en: 'Designs motion for a selected frame one question at a time, applies it after final approval, and writes the web implementation spec as Dev Mode annotations.',
       },
       {
+        name: 'prototype-composer',
+        desc: '既存の画面をつないでクリックできるプロトタイプにする。ボタンやリンクごとに遷移先とトランジションを提案し、承認した分だけを書き込む（画面は作らない）。アプリなら、ページの複製に固定ヘッダー・タブバー付きのプレビューも作れる',
+        en: 'Wires existing screens into a clickable prototype: proposes a destination and transition for each button and link and writes only what you approve (it creates no screens). For apps, it can also build a preview copy of the page with a fixed header and tab bar.',
+        lite: figmaFree('https://www.figma.com/community/skill/203392'),
+      },
+      {
         name: 'figma-export-assets',
         desc: '選択範囲の画像フィルを探し（レイヤー名が汎用的なものも含む）、承認された書き出し設定（PNG / JPG / SVG / PDFと、倍率または幅）だけを付ける。同じ画像の繰り返しはまとめて提示し、合成の書き出しには注意を出し、既存の設定は黙って消さない',
         en: 'Finds image fills in a selection, including generically named layers, and attaches only the approved export settings (PNG / JPG / SVG / PDF, with a scale or width). Repeated images are grouped, composite exports are flagged, and existing settings are never silently removed.',

@@ -21,6 +21,14 @@ export const RECENT_FROM = '2026-11-01'
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-16',
+    product: 'figma',
+    kind: 'new',
+    skills: ['prototype-composer'],
+    ja: '既存の画面の遷移先とトランジションを提案し、承認した分だけプロトタイプを配線する prototype-composer を追加（Figma版は40スキルに）。',
+    en: 'Added prototype-composer, which proposes destinations and transitions for existing screens and wires only the approved ones as a prototype (the Figma edition is now 40 skills).',
+  },
+  {
     date: '2026-12-12',
     product: 'claude',
     kind: 'new',

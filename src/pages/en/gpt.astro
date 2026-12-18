@@ -2,6 +2,7 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgePercent,
   CalendarClock,
   Copy,
   Package,
@@ -30,7 +31,7 @@ import Price from "@/components/Price.astro";
 import Layout from "@/layouts/Layout.astro";
 import { gptCategories, gptSkills, gptSkillsCount } from "@/data/gpt";
 import { MUSE_PLAYLIST_URL } from "@/data/muse";
-import { FIGMA_COMMUNITY_URL, products } from "@/data/products";
+import { FIGMA_COMMUNITY_URL, formatUsd, products } from "@/data/products";
 
 const product = products.gpt.en;
 const campaign = products.gpt.campaign;
@@ -165,7 +166,27 @@ const flows = [
           credits.
         </p>
 
-        <div class="flex sm:flex-row flex-col items-start sm:items-center gap-4 mt-8">
+        {
+          campaign && (
+            <div class="campaign-ended:hidden bg-accent-soft mt-8 p-4 rounded-2xl max-w-2xl text-accent-dark">
+              <p class="flex items-start gap-2 font-medium text-base leading-snug">
+                <BadgePercent size={18} stroke-width={2} class="flex-none mt-0.5" />
+                <span>
+                  Launch price <Price product="gpt" lang="en" /> (regular{" "}
+                  {formatUsd(product.priceUsd)}) until {campaign.endsAtLabelEn}.
+                  The discount is applied automatically at checkout.
+                </span>
+              </p>
+            </div>
+          )
+        }
+
+        <div
+          class:list={[
+            "flex sm:flex-row flex-col items-start sm:items-center gap-4",
+            campaign ? "mt-4 campaign-ended:mt-8" : "mt-8",
+          ]}
+        >
           <a
             href={product.url}
             class="inline-flex items-center gap-2 bg-accent shadow-xs hover:brightness-110 px-6 py-3.5 rounded-full font-medium text-white transition"
@@ -422,7 +443,7 @@ const flows = [
           {
             campaign && (
               <span class="campaign-ended:hidden">
-                {" "}Launch price until {campaign.endsAtLabelEn}.
+                {" "}Launch price until {campaign.endsAtLabelEn}, applied automatically at checkout.
               </span>
             )
           }

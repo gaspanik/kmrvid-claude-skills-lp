@@ -8,6 +8,10 @@ import { tryout, tryoutFiles } from "@/data/tryout";
 
 const PRICE = formatUsd(tryout.priceUsd);
 const campaign = products.bundle.campaign;
+const chatGptLaunchEnds = products.gpt.campaign?.endsAtLabelEn;
+const chatGptCreditException = chatGptLaunchEnds
+  ? `The ${PRICE} Tryout credit does not apply to KMRVID ChatGPT Skills during its launch offer (through ${chatGptLaunchEnds}).`
+  : null;
 
 const steps = [
   {
@@ -84,7 +88,7 @@ const notes = [
 
 <Layout
   title="KMRVID Tryout Skills — Try 3 skills in 6 environments"
-  description={`Try KMRVID Skills with ${tryout.skills} skills (Read, Create, Polish) in ${tryout.editions} editions for Claude Code, Figma, Muse, Claude Desktop, ChatGPT and Codex, for ${PRICE}. The price is credited when you upgrade.`}
+  description={`Try KMRVID Skills with ${tryout.skills} skills (Read, Create, Polish) in ${tryout.editions} editions for Claude Code, Figma, Muse, Claude Desktop, ChatGPT and Codex, for ${PRICE}.`}
   translated
 >
   <Header tryout />
@@ -118,7 +122,8 @@ const notes = [
         </a>
       </div>
       <p class="mt-4 text-ink-soft text-sm">
-        The {PRICE} is credited when you upgrade to a full edition.
+        The {PRICE} is credited when you upgrade to an eligible full edition.
+        {chatGptCreditException && <> {chatGptCreditException}</>}
       </p>
     </section>
 
@@ -177,12 +182,15 @@ const notes = [
           Upgrading to a full edition
         </h2>
         <p class="mt-4 max-w-2xl text-ink-soft text-base text-justify leading-relaxed">
-          The {PRICE} you pay for this pack is credited toward any full edition: a discount code is on your download page after purchase. After upgrading, replace the Tryout skills with the full ones.
+          The {PRICE} you pay for this pack is credited toward eligible full editions.
+          Your download page includes a discount code after purchase.
+          {chatGptCreditException && <> {chatGptCreditException}</>}
+          After upgrading, replace the Tryout skills with the full ones.
         </p>
         {
           campaign && (
             <p class="campaign-ended:hidden bg-accent-soft mt-6 p-4 rounded-2xl max-w-2xl text-accent-dark text-base leading-snug">
-              Full-edition prices change on {NEW_PRICE_FROM_EN}. Upgrade before then and you pay the current price minus {PRICE}.
+              Full-edition prices change on {NEW_PRICE_FROM_EN}. For eligible editions, upgrade before then to pay the current price minus {PRICE}.
             </p>
           )
         }

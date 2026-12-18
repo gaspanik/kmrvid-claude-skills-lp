@@ -12,6 +12,7 @@ import Layout from "@/layouts/Layout.astro";
 import { changelogSorted } from "@/data/changelog";
 import { tryout } from "@/data/tryout";
 import { desktopSkillsCount } from "@/data/desktop";
+import { gptSkillsCount } from "@/data/gpt";
 import { bundleSkillsCount, museSkillsCount } from "@/data/muse";
 import {
   claudeSkillsCount,
@@ -69,6 +70,12 @@ const productCards: {
     link: "Desktop版の詳細を見る",
     desc: "Claude Desktopのチャットにプラグインとして登録。Muse版とほぼ同じスキルを、リファレンスファイルつきで使えます。時間指定のバックグラウンド実行にも対応します。",
   },
+  {
+    key: "gpt",
+    link: "ChatGPT版の詳細を見る",
+    desc: "ChatGPT Workにプラグインとして登録。CDC版と同じスキルを、公式Figmaプラグイン経由で使えます。ページ生成では、ChatGPTの画像生成も選べます。",
+    note: "単体販売のみで、Muse版は付属せず、All-in-One Bundleにも含まれません。",
+  },
 ];
 
 const aboutPoints = [
@@ -78,7 +85,7 @@ const aboutPoints = [
   },
   {
     title: "環境ごとに最適化",
-    desc: "Claude Code、Figma Design Agent、Muse、Claude Desktop。それぞれの環境で動くように調整した版を用意しています。",
+    desc: "Claude Code、Figma Design Agent、Muse、Claude Desktop、ChatGPT Work。それぞれの環境で動くように調整した版を用意しています。",
   },
 ];
 
@@ -88,8 +95,8 @@ const recent = changelogSorted
 ---
 
 <Layout
-  title="KMRVID Skills — Claude Code・Figma・Muse・Claude Desktop向けオリジナルスキル講座"
-  description={`Web制作の実務から生まれたオリジナルスキルを、Claude Code・Figma Design Agent・Muse・Claude Desktopの環境別に提供。買い切りの講座です。`}
+  title="KMRVID Skills — Claude Code・Figma・Muse・Claude Desktop・ChatGPT向けオリジナルスキル講座"
+  description={`Web制作の実務から生まれたオリジナルスキルを、Claude Code・Figma Design Agent・Muse・Claude Desktop・ChatGPT Workの環境別に提供。買い切りの講座です。`}
   translated
 >
   <Header />
@@ -184,11 +191,11 @@ const recent = changelogSorted
                       <span class="px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap bg-accent-soft text-accent-dark">
                         {product.campaign.kind === "launch"
                           ? `発売記念価格 ${product.campaign.endsAtShort}まで`
-                          : `${NEW_PRICE_FROM}から${formatYen(product.price)}円に改定`}
+                          : `${product.campaign.newPriceFrom ?? NEW_PRICE_FROM}から${formatYen(product.price)}円に改定`}
                       </span>
                       {product.campaign.kind === "launch" && (
                         <span class="whitespace-nowrap">
-                          {NEW_PRICE_FROM}から{formatYen(product.price)}円
+                          {product.campaign.newPriceFrom ?? NEW_PRICE_FROM}から{formatYen(product.price)}円
                         </span>
                       )}
                     </span>
@@ -304,6 +311,15 @@ const recent = changelogSorted
               class="inline-flex items-center gap-1 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
             >
               Desktop版のスキル（{desktopSkillsCount}スキル）
+              <ArrowRight size={14} stroke-width={2} />
+            </a>
+          </li>
+          <li>
+            <a
+              href="/gpt/#skills"
+              class="inline-flex items-center gap-1 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
+            >
+              ChatGPT版のスキル（{gptSkillsCount}スキル）
               <ArrowRight size={14} stroke-width={2} />
             </a>
           </li>

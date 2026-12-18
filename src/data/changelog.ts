@@ -8,7 +8,7 @@ export type ChangelogKind = 'new' | 'update' | 'fix'
 export interface ChangelogEntry {
   /** YYYY-MM-DD */
   date: string
-  product: 'claude' | 'figma' | 'muse' | 'desktop'
+  product: 'claude' | 'figma' | 'muse' | 'desktop' | 'gpt'
   kind: ChangelogKind
   /** 対象スキル。空なら全スキル */
   skills: string[]
@@ -20,6 +20,14 @@ export interface ChangelogEntry {
 export const RECENT_FROM = '2026-11-01'
 
 export const changelog: ChangelogEntry[] = [
+  {
+    date: '2026-12-18',
+    product: 'gpt',
+    kind: 'new',
+    skills: [],
+    ja: 'ChatGPT Work 用に、KMRVID ChatGPT Skills（ChatGPT版）を追加（37スキル、プラグイン形式）。create-figma-page では、ChatGPTの画像生成も選べます。',
+    en: 'Added KMRVID ChatGPT Skills, the edition for ChatGPT Work (37 skills, shipped as a plugin). create-figma-page can also use ChatGPT’s image generation.',
+  },
   {
     date: '2026-12-16',
     product: 'figma',

@@ -10,10 +10,12 @@ Claude Code / Figma向けオリジナルスキル講座の販促用LP群（日�
 | KMRVID Figma Skills | `/figma` | https://kmrvid.com/products/kmrvid-figma-skills | 19,800円（2026年11月28日改定） | 40個 | 20本 | 約1時間55分 |
 | KMRVID Muse Skills | `/muse` | https://kmrvid.com/products/kmrvid-muse-skills | 15,400円（2026年11月28日改定） | 38個（`src/data/muse.ts`。Bundleの収録数には含める（`bundleSkillsCount`）。単体版の数には含めない） | 解説動画3本（講座内＋YouTube公開。`MUSE_VIDEOS`） | — |
 | KMRVID CDC Skills（Desktop版） | `/desktop` | https://kmrvid.com/products/kmrvid-cdc-skills | 15,400円（2026年11月28日改定） | 37個（`src/data/desktop.ts`。Muse版から space-guideline を除いて派生。総数には含めない。マスターは `kmrvid-cdc-skills-en`） | なし（導入動画2〜3本を追加予定。使い方はFigma版のYouTubeプレイリストへ誘導） | — |
+| KMRVID ChatGPT Skills（ChatGPT版） | `/gpt` | https://kmrvid.com/products/kmrvid-chatgpt-skills | 15,400円（2026-12-18 発売。発売記念価格 7,700円は 2026-12-25 23:59 JST まで。`products.gpt.campaign`。終了後に campaign と `priceUsdBefore` を削除する） | 37個（`src/data/gpt.ts`。CDC版から派生し、動きが違うスキルだけ差し替え。総数には含めない。マスターは `kmrvid-chatgpt-skills-en`） | なし | — |
 
 - Muse Skills はMuse（Figmaコネクタ経由）用の単体商品。Claude版・Figma版・Bundleには特典として同梱され続けるため、既に購入済みの人には重複購入しないよう案内する。海外版は $97（Gumroad）。
 - お試し版「KMRVID Tryout Skills」（`/tryout`・英語版 `/en/tryout`、2026-11-26 発売）: 5,500円（税込）／$35。doc-brief-me・create-figma-page（Figma版は create-single-page）・hey-polish-me（Claude Code版は figma-polish-me）の3スキル×4エディション（全12ファイル）。アップデートなし。フル版へのアップグレード時は同額が割引（日本版は自動、Gumroadはダウンロードページの割引コード）。11/28の価格改定の対象外で、スキル総数・更新履歴には含めない。データは `src/data/tryout.ts`。導線はヘッダー・トップのカード・トップのフッターメニュー。
 - 価格改定（2026-11-28 実施済み）: Bundle 35,200円（旧29,800円）・Claude版 25,300円（旧19,800円）・Figma版 19,800円（旧15,400円）・Muse版 15,400円（旧9,900円）・CDC版 15,400円（発売記念価格7,700円は終了）。海外版（Gumroad）は Bundle $229・Claude版 $149・Figma版 $129・Muse版とCDC版 $97。次回の価格改定やキャンペーンでは、`products.*.campaign`（`price` が期間中の価格）と `en.priceUsdBefore` を設定すると、`endsAt` を過ぎた時点でブラウザ側の表示が切り替わる。英語ページの改定予告文と、5ライセンスパックの改定予告は今回削除したので、必要なら足す。改定前の期間は、販売実績のない価格を取り消し線の「通常価格」にせず、予告表示にする
+- ChatGPT Skills（ChatGPT版）は ChatGPT Work 用の単体商品で、プラグイン形式（ZIPを展開せずインポート）。CDC版と同じ37スキルで、違いは create-figma-page でChatGPTの画像生成を選べる点。**単体販売のみ**で、Muse版は付属せず、Claude版・Figma版・Bundleにも含まれない。Figma連携は公式Figmaプラグイン。Codex GUI での利用はLPには書いていない（READMEはWorkのみ）。
 - CDC Skills（Desktop版）は Claude Desktop のチャット用の単体商品で、プラグイン形式で配布する（通常のスキルは .md のみ登録可能で、リファレンスファイルを含められないため）。**単体販売のみ**で、Claude版・Figma版・Bundle・Muse版には含まれない。既存スキル所有者への2,200円割引を日本語版のみで検討中（未確定。LPには未記載）。海外版は Gumroad（`kmrvid-cdcskills`）、USD価格は $59（2026-11-18 確定）。
 - トップページ（`/`）は各商品への入口。「環境にあわせて選ぶ」（5商品）・「各スキルについて」・「講師紹介」・「更新履歴（最新5件）」を持つ。All-in-One Bundle の紹介ページは `/bundle`（旧トップの内容）。Header / Footer は全ページ共通メニュー（スキルについて・講師紹介・更新履歴＋5商品へのリンク）で、`variant` は購入ボタンと現在ページの強調だけを切り替える。商品固有のページ内リンクはフッターに置く。
 - `/skills` は Bundle 収録の全スキルを、パッケージ別（Claude Code版 → Figma Design Agent版）・カテゴリ別に一覧表示するスキル紹介ページ。各スキルの説明・依存スキル（必須 / オプション / いずれか）を併記し、末尾に「Claude版とFigma版の対応表」を置く。
@@ -56,6 +58,7 @@ Claude Code / Figma向けオリジナルスキル講座の販促用LP群（日�
 | KMRVID Claude Skills | `/en/claude/` | https://gaspanik.gumroad.com/l/kmrvid-claudeskills | $149 |
 | KMRVID Figma Skills | `/en/figma/` | https://gaspanik.gumroad.com/l/kmrvid-figmaskills | $129 |
 | KMRVID CDC Skills | `/en/desktop/` | https://gaspanik.gumroad.com/l/kmrvid-cdcskills | $97 |
+| KMRVID ChatGPT Skills | `/en/gpt/` | https://gaspanik.gumroad.com/l/kmrvid-chatgptskills（推測。未確認） | $97（発売記念 $59 は推測。未確認） |
 
 - 海外版は**スキルのみ**（解説動画なし）。スキル本文・質問・レポートは基本すべて英語。`create-jp-lp` など日本の文化・慣習に特化したスキルだけ、ルール本文が日本語のまま。
 - 付属物はREADME（PDF）と無料の生涯アップデート。LINEクーポン・キャンペーンは日本語版のみ。

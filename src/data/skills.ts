@@ -67,7 +67,7 @@ export interface SkillItem {
 
 export interface Category {
   icon: typeof Palette
-  product: 'claude' | 'figma' | 'muse' | 'desktop'
+  product: 'claude' | 'figma' | 'muse' | 'desktop' | 'gpt'
   name: string
   nameEn: string
   tagline: string

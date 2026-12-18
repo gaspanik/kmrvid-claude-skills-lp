@@ -1,8 +1,15 @@
 import { desktopSkillsCount } from './desktop'
+import { gptSkillsCount } from './gpt'
 import { bundleSkillsCount, museSkillsCount } from './muse'
 import { claudeSkillsCount, figmaSkillsCount } from './skills'
 
-export type ProductKey = 'bundle' | 'claude' | 'figma' | 'muse' | 'desktop'
+export type ProductKey =
+  | 'bundle'
+  | 'claude'
+  | 'figma'
+  | 'muse'
+  | 'desktop'
+  | 'gpt'
 
 /**
  * 期間限定の価格。`endsAt` を過ぎると、ブラウザ側で `product.price` の表示に切り替わる。
@@ -20,6 +27,12 @@ interface Campaign {
   endsAtLabel: string
   /** 表示用の終了日時（短縮形。バッジ用） */
   endsAtShort: string
+  /** 表示用の終了日時（英語）。海外版のページで使う */
+  endsAtLabelEn?: string
+  /** 新価格の開始日の表示（日本語）。省略時は `NEW_PRICE_FROM` */
+  newPriceFrom?: string
+  /** 新価格の開始日の表示（英語）。省略時は `NEW_PRICE_FROM_EN` */
+  newPriceFromEn?: string
 }
 
 /** 海外版（Gumroad・USD）の販売情報。動画は付属しない（スキルのみ） */
@@ -143,6 +156,35 @@ export const products: Record<ProductKey, Product> = {
       href: '/en/desktop/',
       url: 'https://gaspanik.gumroad.com/l/kmrvid-cdcskills',
       priceUsd: 97,
+    },
+  },
+  // ChatGPT Work 用。CDC版と同じスキル構成で、単体販売のみ（Muse版・Bundleには含まれない）
+  gpt: {
+    name: 'KMRVID ChatGPT Skills',
+    env: 'ChatGPT Work',
+    href: '/gpt/',
+    url: 'https://kmrvid.com/products/kmrvid-chatgpt-skills',
+    price: 15400,
+    skills: gptSkillsCount,
+    videos: 0,
+    hours: 0,
+    minutes: 0,
+    campaign: {
+      kind: 'launch',
+      price: 7700,
+      endsAt: '2026-12-26T00:00:00+09:00',
+      endsAtLabel: '12月25日（金）23:59',
+      endsAtShort: '12/25',
+      endsAtLabelEn: 'December 25, 2026, 11:59 p.m. JST',
+      newPriceFrom: '12/26（土）',
+      newPriceFromEn: 'December 26, 2026 (JST)',
+    },
+    en: {
+      name: 'KMRVID ChatGPT Skills',
+      href: '/en/gpt/',
+      url: 'https://gaspanik.gumroad.com/l/kmrvid-chatgptskills',
+      priceUsd: 97,
+      priceUsdBefore: 59,
     },
   },
 }

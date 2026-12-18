@@ -1,0 +1,495 @@
+---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CalendarClock,
+  Copy,
+  Package,
+  Coins,
+  ExternalLink,
+  Languages,
+  LayoutTemplate,
+  MessageCircleQuestionMark,
+  MessageSquare,
+  ShieldCheck,
+  SquareTerminal,
+  Tag,
+} from "@lucide/astro";
+import Callout from "@/components/Callout.astro";
+import CategoryNav from "@/components/CategoryNav.astro";
+import CategorySkills from "@/components/CategorySkills.astro";
+import CreatorBio from "@/components/CreatorBio.astro";
+import FaqItem from "@/components/FaqItem.astro";
+import FeatureCard from "@/components/FeatureCard.astro";
+import FlowCard from "@/components/FlowCard.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import PackageCard from "@/components/PackageCard.astro";
+import PricingCard from "@/components/PricingCard.astro";
+import Price from "@/components/Price.astro";
+import Layout from "@/layouts/Layout.astro";
+import { gptCategories, gptSkills, gptSkillsCount } from "@/data/gpt";
+import { MUSE_PLAYLIST_URL } from "@/data/muse";
+import { FIGMA_COMMUNITY_URL, products } from "@/data/products";
+
+const product = products.gpt.en;
+const campaign = products.gpt.campaign;
+
+const features = [
+  {
+    icon: Coins,
+    title: "No Figma AI credits",
+    description:
+      "Everything goes through the official Figma plugin, so run a skill as often as you like. (For reference, the same optimization pipeline costs roughly 500 credits per file with Figma’s own agent, as of December 2026.)",
+  },
+  {
+    icon: Package,
+    title: "Shipped as a plugin",
+    description:
+      "This package is a plugin, so reference files travel with the skills. Import the ZIP from the Plugins panel without extracting it and every skill is registered together.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Name the skill in chat",
+    description:
+      "Name the skill and add the Figma URL in ChatGPT Work. No code editor, no terminal.",
+  },
+  {
+    icon: LayoutTemplate,
+    title: "Generate new pages, with images",
+    description:
+      "create-figma-page builds a page from a brief, single or several patterns. Choose images per role: ChatGPT’s image generation, Unsplash photos, images you supply or placeholders. For several patterns, each candidate is declared up front so they don’t converge on the same layout.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Interviews, one question at a time",
+    description:
+      "Questions come one at a time. Answer single choices with buttons or free text and multiple selections with a numbered list. If buttons are unavailable, the current question appears by itself in chat.",
+  },
+  {
+    icon: Languages,
+    title: "English skills, replies in your language",
+    description:
+      "The skills are written in English to save tokens. Ask in Japanese and you’ll also receive questions and reports in Japanese. The bundled README covers a skill reference and usage notes.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Schedule a run",
+    description:
+      "figma-night-cruise schedules one figma-optimize run (requires ChatGPT scheduling). Targets and decisions are confirmed together when you schedule it.",
+  },
+  {
+    icon: Copy,
+    title: "Some skills leave the original alone",
+    description:
+      "Translated versions and improvement proposals are built on a duplicate of the frame. The original is never touched, so you can compare side by side and decide what to keep.",
+  },
+];
+
+const steps = [
+  {
+    n: "01",
+    title: "Import the plugin into ChatGPT",
+    desc: `Import the ZIP from the Plugins panel without extracting it, then enable it in the plugin manager. All ${gptSkillsCount} skills are registered together. If you have the Tryout plugin installed, remove it first because the two share some skill names.`,
+  },
+  {
+    n: "02",
+    title: "Add the official Figma plugin",
+    desc: "Install the official Figma plugin and connect your Figma account. Writing to an existing file requires edit access to it.",
+  },
+  {
+    n: "03",
+    title: "Name the skill in Work",
+    desc: "Start a new conversation in ChatGPT Work and say, for example, “Run figma-tidy-up on this file” plus the Figma URL. If the skills don’t appear, quit the app completely and reopen it.",
+  },
+];
+
+const flows = [
+  {
+    goal: "Clean up a messy file in one go",
+    chain: ["figma-optimize"],
+    desc: "tidy-up → layer-rename → tokenize → componentize → enhance, in dependency order. You pick which steps to run.",
+  },
+  {
+    goal: "From requirements to a layout",
+    chain: ["brief-me", "create-figma-page"],
+    desc: "Pin down requirements, then generate the page. Several structurally different patterns are possible, declared up front so they don’t converge on the same layout.",
+  },
+  {
+    goal: "Check before you hand off",
+    chain: ["figma-audit", "figma-contrast-check", "figma-alt-suggest"],
+    desc: "Score the design on four dimensions, check WCAG contrast, and get image alt-text proposals written as Accessibility annotations.",
+  },
+];
+---
+
+<Layout
+  title={`KMRVID ChatGPT Skills — ${gptSkillsCount} Figma skills for ChatGPT Work`}
+  description={`${gptSkillsCount} Figma skills that run in ChatGPT Work through the official Figma plugin, shipped as a plugin: clean up layers, tokens and components, check accessibility and generate pages with generated images, with no Figma AI credits used.`}
+  translated
+>
+  <Header variant="gpt" />
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section
+      aria-labelledby="hero-heading"
+      class="relative pt-14 md:pt-20 pb-0 overflow-hidden"
+    >
+      <div class="mx-auto px-6 max-w-5xl">
+        <a
+          href="#editions"
+          class="inline-flex items-center gap-2 bg-ink mb-8 px-4 py-2 rounded-full font-medium text-white/90 text-sm"
+        >
+          <ArrowUpRight size={16} stroke-width={2} />
+          The same skills as the CDC edition, for ChatGPT Work
+        </a>
+        <p class="mb-4 text-ink-soft text-sm uppercase tracking-widest">
+          Skills for ChatGPT Work
+        </p>
+        <h1
+          id="hero-heading"
+          class="max-w-3xl font-semibold text-ink max-sm:text-2xl text-left"
+        >
+          {gptSkillsCount} Figma skills that run in ChatGPT Work, with <span class="text-accent">zero Figma AI credits</span>
+        </h1>
+        <p
+          class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-relaxed"
+        >
+          KMRVID ChatGPT Skills is a plugin that brings the same skills as the
+          CDC edition to ChatGPT Work. Name a skill, add the Figma URL, and
+          ChatGPT does the work through the official Figma plugin: pin down
+          requirements, generate pages (with ChatGPT-generated images if you
+          like), clean up structure (layers, tokens, components), translate
+          frames and check accessibility, without consuming any Figma AI
+          credits.
+        </p>
+
+        <div class="flex sm:flex-row flex-col items-start sm:items-center gap-4 mt-8">
+          <a
+            href={product.url}
+            class="inline-flex items-center gap-2 bg-accent shadow-xs hover:brightness-110 px-6 py-3.5 rounded-full font-medium text-white transition"
+          >
+            <span>Get the skills · <Price product="gpt" lang="en" /></span>
+            <ArrowRight size={18} stroke-width={2} />
+          </a>
+          <a
+            href="#skills"
+            class="inline-flex items-center gap-2 hover:bg-surface-alt px-6 py-3.5 border border-ink/15 rounded-full font-medium text-ink transition"
+          >
+            Browse the skills
+          </a>
+        </div>
+
+        <div class="flex flex-col items-start">
+          <a
+            href={FIGMA_COMMUNITY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 mt-6 min-h-11 text-ink-soft hover:text-accent text-sm underline underline-offset-4 transition"
+          >
+            Try before you buy: free skills on Figma Community
+            <ExternalLink size={14} stroke-width={2} />
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-ink mt-14 md:mt-20 text-canvas">
+        <div
+          class="gap-8 grid grid-cols-1 sm:grid-cols-3 mx-auto px-6 py-12 md:py-16 max-w-5xl text-left"
+        >
+          <div>
+            <p class="font-heading text-6xl md:text-7xl">{gptSkillsCount}</p>
+            <p class="mt-2 text-white/60 text-sm">
+              Skills in one plugin
+            </p>
+          </div>
+          <div>
+            <p class="font-heading text-6xl md:text-7xl">0</p>
+            <p class="mt-2 text-white/60 text-sm">Figma AI credits consumed</p>
+          </div>
+          <div>
+            <p class="font-heading text-6xl md:text-7xl">1</p>
+            <p class="mt-2 text-white/60 text-sm">Plugin, registered in one go</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section
+      id="why"
+      aria-labelledby="why-heading"
+      class="mx-auto px-6 py-20 md:py-28 max-w-5xl"
+    >
+      <h2 id="why-heading" class="max-w-xl font-medium text-ink text-left">
+        Built to run in ChatGPT Work
+      </h2>
+      <p
+        class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"
+      >
+        The same skills as KMRVID CDC Skills, packaged as a plugin for
+        ChatGPT Work.
+      </p>
+
+      <div
+        class="*:flex *:flex-col gap-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 *:bg-canvas mt-10 *:p-6 *:border *:border-border *:rounded-2xl"
+      >
+        {
+          features.map((item) => (
+            <FeatureCard
+              icon={item.icon}
+              title={item.title}
+              description={item.description}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      class="bg-surface-alt py-20 md:py-28"
+    >
+      <div class="mx-auto px-6 max-w-5xl">
+        <h2 id="skills-heading" class="max-w-xl font-medium text-ink text-left">
+          The {gptSkillsCount} skills
+        </h2>
+        <p
+          class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"
+        >
+          Name any of the {gptSkillsCount} skills in ChatGPT Work to run it.
+        </p>
+
+        <CategoryNav categories={gptCategories} lang="en" />
+
+        <div class="mt-12">
+          {
+            gptCategories.map((category) => (
+              <CategorySkills
+                category={category}
+                lang="en"
+                known={gptSkills.map((skill) => skill.name)}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW TO ============ -->
+    <section
+      id="how-to"
+      aria-labelledby="how-to-heading"
+      class="mx-auto px-6 py-20 md:py-28 max-w-5xl"
+    >
+      <h2 id="how-to-heading" class="max-w-xl font-medium text-ink text-left">
+        Get started in 3 steps
+      </h2>
+      <ol class="gap-6 grid grid-cols-1 md:grid-cols-3 mt-10">
+        {
+          steps.map((step) => (
+            <li class="bg-canvas p-6 border border-border rounded-2xl">
+              <p class="font-heading text-accent text-3xl">{step.n}</p>
+              <h3 class="mt-3 text-lg text-left leading-snug">{step.title}</h3>
+              <p class="mt-2 text-ink-soft text-base text-justify leading-snug">
+                {step.desc}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p
+        class="flex items-start gap-3 mt-8 max-w-2xl text-ink-soft text-base text-justify leading-snug"
+      >
+        <SquareTerminal size={18} stroke-width={2} class="flex-none mt-1" />
+        <span>
+          Skills that restructure a file (figma-tidy-up, figma-tokenize,
+          figma-componentize and the like) change your Figma file. Duplicate the
+          file first, or make sure version history is available. Each skill
+          verifies its own work, but a copy is the safest undo.
+        </span>
+      </p>
+
+      <p class="mt-6 max-w-2xl text-ink-soft text-base text-justify leading-snug">
+        What each skill does is covered in the
+        <a
+          href={MUSE_PLAYLIST_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-accent-dark hover:text-accent underline underline-offset-4 transition"
+        >
+          Figma Skills YouTube playlist
+          <ExternalLink size={14} stroke-width={2} />
+        </a>. The skills do the same work there as in ChatGPT Work; only the
+        way you invoke them differs. The videos are in Japanese, with English
+        subtitles (CC) on most of them.
+      </p>
+
+    </section>
+
+    <!-- ============ FLOWS ============ -->
+    <section
+      id="combos"
+      aria-labelledby="combos-heading"
+      class="bg-surface-alt py-20 md:py-28"
+    >
+      <div class="mx-auto px-6 max-w-5xl">
+        <h2 id="combos-heading" class="max-w-xl font-medium text-ink text-left">
+          Flows that work well together
+        </h2>
+        <div class="gap-6 grid grid-cols-1 md:grid-cols-3 mt-10">
+          {flows.map((flow) => <FlowCard {...flow} />)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDITIONS ============ -->
+    <section
+      id="editions"
+      aria-labelledby="editions-heading"
+      class="mx-auto px-6 py-20 md:py-28 max-w-5xl"
+    >
+      <h2 id="editions-heading" class="max-w-xl font-medium text-ink text-left">
+        Pick by the environment you use
+      </h2>
+      <p
+        class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed"
+      >
+        Use this edition in ChatGPT Work, the CDC edition in the Claude Desktop
+        chat, the Muse edition in the Muse chat, and the Claude, Figma or
+        Bundle editions in Claude Code or Figma’s Design Agent.
+      </p>
+      <div class="mt-8 max-w-2xl">
+        <Callout>
+          This edition is sold on its own. The Muse edition is not included, and
+          it is not part of the Claude, Figma or Bundle editions. It has the
+          same {gptSkillsCount} skills as the CDC edition; the differences are
+          the environment and the option to use ChatGPT’s image generation in
+          create-figma-page.
+        </Callout>
+      </div>
+      <div class="gap-6 grid grid-cols-1 md:grid-cols-2 mt-10">
+        <PackageCard
+          product="claude"
+          lang="en"
+          description="Skills for Claude Code: setup and pipelines, mockups, Figma integration, Tailwind and finishing."
+        />
+        <PackageCard
+          product="figma"
+          lang="en"
+          description="Custom skills for Figma’s Design Agent."
+        />
+        <div class="md:col-span-2">
+          <PackageCard
+            product="bundle"
+            lang="en"
+            description="Both editions together. Cheaper than buying them separately."
+          />
+        </div>
+      </div>
+      <a
+        href="/en/desktop/"
+        class="inline-flex items-center gap-1.5 mt-6 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
+      >
+        See the CDC edition
+        <ArrowUpRight size={14} stroke-width={2} />
+      </a>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section
+      id="pricing"
+      aria-labelledby="pricing-heading"
+      class="bg-surface-alt py-20 md:py-28"
+    >
+      <div class="mx-auto px-6 max-w-5xl">
+        <p
+          class="flex items-center gap-2 mb-4 text-sm uppercase tracking-widest text-accent-dark"
+        >
+          <Tag size={18} stroke-width={2} />
+          Pricing
+        </p>
+        <h2 id="pricing-heading" class="font-medium text-ink text-left">
+          KMRVID ChatGPT Skills
+        </h2>
+        <p class="mt-4 max-w-xl text-ink-soft text-base text-justify leading-relaxed">
+          All {gptSkillsCount} skills, the README and free lifetime
+          updates for <Price product="gpt" lang="en" />.
+          {
+            campaign && (
+              <span class="campaign-ended:hidden">
+                {" "}Launch price until {campaign.endsAtLabelEn}.
+              </span>
+            )
+          }
+        </p>
+
+        <PricingCard
+          product="gpt"
+          benefits={[
+            `${gptSkillsCount} Figma skills for ChatGPT Work, as a plugin`,
+            "No Figma AI credits used",
+            "A README with a skill reference and usage notes",
+            "Free lifetime updates",
+          ]}
+        />
+
+        <p class="mt-6 max-w-xl text-ink-soft text-sm text-justify leading-relaxed">
+          Note: This runs in ChatGPT Work through the official Figma plugin. ChatGPT
+          and Figma plan fees are not included in this product’s price. Uploading images to Figma needs network access, and image generation depends on your plan and its limits.
+        </p>
+      </div>
+    </section>
+
+    <CreatorBio />
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" aria-labelledby="faq-heading" class="py-20 md:py-28">
+      <div class="mx-auto px-6 max-w-3xl">
+        <p
+          class="flex items-center gap-2 mb-4 text-ink-soft text-sm uppercase tracking-widest"
+        >
+          <MessageCircleQuestionMark size={18} stroke-width={2} />
+          FAQ
+        </p>
+        <h2 id="faq-heading" class="text-ink text-left">
+          Frequently asked questions
+        </h2>
+        <div class="mt-8 *:border-border *:border-b">
+          <FaqItem question="How is this different from the CDC edition?">
+            The same skills, packaged for ChatGPT Work. create-figma-page can
+            also use ChatGPT’s image generation. The Muse edition is not
+            included.
+          </FaqItem>
+          <FaqItem question="What do I need to run the skills?">
+            A ChatGPT account with access to Work, the official Figma
+            plugin installed and connected, and edit permission on the target
+            Figma file. ChatGPT and Figma plan fees are not included in the
+            price.
+          </FaqItem>
+          <FaqItem question="Will the skills change my Figma file?">
+            Skills that restructure a file change it. Duplicate the file first,
+            or make sure version history is available. Use a duplicate for any
+            test that writes to Figma.
+          </FaqItem>
+          <FaqItem question="Does it include video lessons?">
+            No. The package contains the plugin and a README.
+          </FaqItem>
+          <FaqItem question="Do you offer support?">
+            The skills were built for real Figma files in ChatGPT Work, but agents
+            and tool versions move quickly, so results can vary. One-to-one
+            troubleshooting is not offered. If something breaks, pass the
+            SKILL.md and the error to your agent; the skills are plain text and
+            easy to adapt.
+          </FaqItem>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer variant="gpt" />
+</Layout>

@@ -12,6 +12,7 @@ import Layout from "@/layouts/Layout.astro";
 import { tryout } from "@/data/tryout";
 import { changelogSorted } from "@/data/changelog";
 import { desktopSkillsCount } from "@/data/desktop";
+import { gptSkillsCount } from "@/data/gpt";
 import { bundleSkillsCount, museSkillsCount } from "@/data/muse";
 import {
   claudeSkillsCount,
@@ -52,6 +53,12 @@ const productCards: {
     link: "See the Desktop edition",
     desc: "Registered as a plugin in the Claude Desktop chat. Nearly the same skills as the Muse edition, with reference files included. It can also run on a schedule in the background.",
   },
+  {
+    key: "gpt",
+    link: "See the ChatGPT edition",
+    desc: "Registered as a plugin in ChatGPT Work. The same skills as the CDC edition, working through the official Figma plugin. Page generation can also use ChatGPT’s image generation.",
+    note: "Sold on its own: the Muse edition is not included, and it is not part of the Bundle.",
+  },
 ];
 
 const aboutPoints = [
@@ -61,7 +68,7 @@ const aboutPoints = [
   },
   {
     title: "Tuned per environment",
-    desc: "Claude Code, Figma’s Design Agent, Muse and Claude Desktop each get an edition adjusted to run there.",
+    desc: "Claude Code, Figma’s Design Agent, Muse, Claude Desktop and ChatGPT Work each get an edition adjusted to run there.",
   },
 ];
 
@@ -69,8 +76,8 @@ const recent = changelogSorted.slice(0, 3);
 ---
 
 <Layout
-  title="KMRVID Skills — Original skills for Claude Code, Figma, Muse and Claude Desktop"
-  description={`Skills born from real web production work, in editions for Claude Code, Figma’s Design Agent, Muse and Claude Desktop.`}
+  title="KMRVID Skills — Original skills for Claude Code, Figma, Muse, Claude Desktop and ChatGPT"
+  description={`Skills born from real web production work, in editions for Claude Code, Figma’s Design Agent, Muse, Claude Desktop and ChatGPT Work.`}
   translated
 >
   <Header />
@@ -239,6 +246,15 @@ const recent = changelogSorted.slice(0, 3);
               class="inline-flex items-center gap-1 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
             >
               Desktop edition skills ({desktopSkillsCount})
+              <ArrowRight size={14} stroke-width={2} />
+            </a>
+          </li>
+          <li>
+            <a
+              href="/en/gpt/#skills"
+              class="inline-flex items-center gap-1 min-h-11 text-ink hover:text-accent text-sm underline underline-offset-4 transition"
+            >
+              ChatGPT edition skills ({gptSkillsCount})
               <ArrowRight size={14} stroke-width={2} />
             </a>
           </li>
